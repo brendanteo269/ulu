@@ -19,6 +19,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 node --test
 ```
 
+## How points are decided
+
+Modelled on what [Krillion's FAQ](https://krillion.io/faq) describes:
+
+- **MRT, islands, HDB towns:** familiarity, measured as 12 months of English Wikipedia page views
+  (`node tools/rarity.js`, numbers in `tools/familiarity.json`).
+- **Food, Singlish, drinks, songs:** judged by hand with LLM help, because page views mislead there.
+- **Every question:** one 100-point answer picked for fun, and one 15-point "too clever" obvious-obscure pick.
+
 ## Changing things
 
 `main` is protected: push a branch, open a pull request, merge when `test` is green.
@@ -26,7 +35,7 @@ Merging deploys the page.
 
 ## Known limits
 
-- Point values are hand-picked, not from real player data.
+- Point values are estimates, not from real player data.
 - Answers are visible in `app.js`, so players can peek.
 - A correct answer missing from the list scores 0.
 
