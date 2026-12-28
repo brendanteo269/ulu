@@ -18,6 +18,6 @@ test("lookup ignores case, spaces and punctuation", () => {
 test("page keeps its security policy and has no inline code or HTML injection", () => {
   const html = fs.readFileSync("index.html", "utf8");
   assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
-  assert.doesNotMatch(html, /unsafe-|<script>|<style>|\son\w+=/);
+  assert.doesNotMatch(html, /unsafe-|<script>|<style>|\son\w+=/i);
   assert.doesNotMatch(fs.readFileSync("app.js", "utf8"), /innerHTML|insertAdjacentHTML|eval\(/);
 });
