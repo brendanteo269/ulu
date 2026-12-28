@@ -1,0 +1,9 @@
+{
+  "name": "ulu",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  // 60 API calls a minute per visitor address: slows answer guessing by script
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }],
+  "observability": { "enabled": true }
+}

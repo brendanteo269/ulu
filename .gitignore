@@ -4,3 +4,7 @@
 *.key
 .claude/
 _site/
+node_modules/
+private/
+.dev.vars
+.wrangler/

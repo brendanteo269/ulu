@@ -2,16 +2,16 @@
 //  - mechanical prompts: by familiarity, here 12 months of English Wikipedia page views
 //  - other prompts: by judgment (edit app.js by hand)
 //  - one "gem" (100) per prompt, picked for fun, and a "too clever" (15) go-to obscure pick
-// Run: node tools/rarity.js   (rewrites the mechanical prompts in app.js)
+// Run: node tools/rarity.js   (rewrites the points of the mechanical prompts in private/master.json)
 const fs = require("node:fs");
-const { QUESTIONS } = require("../app.js");
+const MASTER = "private/master.json";
 
 const PERIOD = "2025120100/2026113000";
 const HEADERS = { "User-Agent": "ulu-rarity-script (https://github.com/brendanteo269/ulu)" };
 const MECHANICAL = {
-  "Name a station on the East-West Line": { titles: (n) => [`${n} MRT station`, `${n} station`], gem: "Gul Circle", clever: "Tuas Link" },
-  "Name an island that is part of Singapore (not the main one)": { titles: (n) => [n, `${n}, Singapore`], gem: "Pulau Hantu", clever: "Lazarus Island" },
-  "Name an HDB town": { titles: (n) => [`${n}, Singapore`, `${n} New Town`, n], gem: "Tengah", clever: "Bukit Timah" },
+  2: { titles: (n) => [`${n} MRT station`, `${n} station`], gem: "Gul Circle", clever: "Tuas Link" },
+  12: { titles: (n) => [n, `${n}, Singapore`], gem: "Pulau Hantu", clever: "Lazarus Island" },
+  11: { titles: (n) => [`${n}, Singapore`, `${n} New Town`, n], gem: "Tengah", clever: "Bukit Timah" },
 };
 // share of answers, most familiar first: 10 points, then 30, then 60, the rest 85
 const SHARES = [[10, 0.15], [30, 0.35], [60, 0.65], [85, 1]];
@@ -43,31 +43,22 @@ async function views(name, candidates) {
 }
 
 async function main() {
-  let source = fs.readFileSync("app.js", "utf8");
+  const master = JSON.parse(fs.readFileSync(MASTER, "utf8"));
   const report = {};
-  for (const [question, { titles, gem, clever }] of Object.entries(MECHANICAL)) {
-    const tiers = QUESTIONS.find(([q]) => q === question)[1];
+  for (const [id, { titles, gem, clever }] of Object.entries(MECHANICAL)) {
+    const question = master.find((q) => q.id === Number(id));
     const answers = [];
-    for (const entry of Object.values(tiers).join(",").split(",")) {
-      const name = entry.split("|")[0];
-      answers.push({ entry, name, ...(await views(name, titles(name))) });
-    }
-    answers.sort((a, b) => b.views - a.views || a.name.localeCompare(b.name));
-    const rest = answers.filter((a) => a.name !== gem && a.name !== clever);
-    if (rest.length !== answers.length - 2) throw new Error(`gem or clever missing: ${question}`);
-    rest.forEach((a, i) => (a.points = a.views ? SHARES.find(([, share]) => (i + 1) / rest.length <= share)[0] : 85));
-    Object.assign(answers.find((a) => a.name === gem), { points: 100 });
-    Object.assign(answers.find((a) => a.name === clever), { points: 15 });
-
-    const lines = [10, 15, 30, 60, 85, 100].map((p) => `    ${p}: ${JSON.stringify(answers.filter((a) => a.points === p).map((a) => a.entry).join(","))}`);
-    const start = source.indexOf(`["${question}", {`);
-    const end = source.indexOf("}]", start);
-    source = `${source.slice(0, start)}["${question}", {\n${lines.join(",\n")} ${source.slice(end)}`;
-    report[question] = answers.map(({ name, article, views, points }) => ({ name, points, views, article }));
+    for (const a of question.answers) answers.push({ a, name: a.answer, ...(await views(a.answer, titles(a.answer))) });
+    answers.sort((x, y) => y.views - x.views || x.name.localeCompare(y.name));
+    const rest = answers.filter((x) => x.name !== gem && x.name !== clever);
+    if (rest.length !== answers.length - 2) throw new Error(`gem or clever missing: ${question.question}`);
+    rest.forEach((x, i) => (x.a.points = x.views ? SHARES.find(([, share]) => (i + 1) / rest.length <= share)[0] : 85));
+    answers.find((x) => x.name === gem).a.points = 100;
+    answers.find((x) => x.name === clever).a.points = 15;
+    report[question.question] = answers.map(({ a, name, article, views }) => ({ name, points: a.points, views, article }));
   }
-  fs.writeFileSync("app.js", source);
+  fs.writeFileSync(MASTER, JSON.stringify(master, null, 1) + "\n");
   fs.writeFileSync("tools/familiarity.json", JSON.stringify({ period: PERIOD, report }, null, 1) + "\n");
-  for (const [q, rows] of Object.entries(report))
-    console.log(q, `| ${rows.filter((r) => !r.article).length}/${rows.length} with no article |`, rows.map((r) => `${r.name}=${r.points}/${r.views}`).join("; "));
+  for (const [q, rows] of Object.entries(report)) console.log(q, rows.map((r) => `${r.name}=${r.points}/${r.views}`).join("; "));
 }
 main();

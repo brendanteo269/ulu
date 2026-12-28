@@ -2,22 +2,35 @@
 
 A daily-style Singapore guessing game, built in public. 7 questions, 20 seconds each.
 Any correct answer scores. The more ulu (obscure) it is, the more points.
+A near miss gets "Did you mean ...?", and a wrong guess can be retried until the clock runs out.
 
-**Play:** https://brendanteo269.github.io/ulu/
+## How it fits together
 
-## Run it
+- `public/` — the page. It holds no answers.
+- `worker/` — a Cloudflare Worker that serves the puzzle and scores each guess.
+- `db/` — Neon Postgres schema and seed generator.
+- `private/master.json` — every question and answer. **Not in git**, because it holds future puzzles.
 
-No install and no dependencies. Open `index.html`, or:
+## Run it locally
+
+Needs Node 22+ and `private/master.json`. No install, no accounts, nothing saved:
 
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+node dev.mjs
 ```
-
-## Test it
 
 ```bash
 node --test
 ```
+
+## Deploy (not done yet)
+
+1. Create a Neon project in **AWS Singapore**. Run `db/schema.sql` in its SQL editor.
+2. `node db/seed.mjs`, then run `private/seed.sql` there too.
+3. `npm install` (commit the lockfile).
+4. `npx wrangler login`
+5. `npx wrangler secret put DATABASE_URL` and paste the Neon connection string.
+6. `npm run deploy`
 
 ## How points are decided
 
@@ -26,17 +39,18 @@ Modelled on what [Krillion's FAQ](https://krillion.io/faq) describes:
 - **MRT, islands, HDB towns:** familiarity, measured as 12 months of English Wikipedia page views
   (`node tools/rarity.js`, numbers in `tools/familiarity.json`).
 - **Food, Singlish, drinks, songs:** judged by hand with LLM help, because page views mislead there.
-- **Every question:** one 100-point answer picked for fun, and one 15-point "too clever" obvious-obscure pick.
+- **Every question:** one 100-point answer picked for fun, and one 15-point "too clever" pick.
 
-## Changing things
+## What is stored
 
-`main` is protected: push a branch, open a pull request, merge when `test` is green.
-Merging deploys the page.
+Anonymous results only: date, question, the guess (lower-cased, punctuation removed) and points.
+No account, address or cookie.
 
 ## Known limits
 
 - Point values are estimates, not from real player data.
-- Answers are visible in `app.js`, so players can peek.
+- A script can probe answers; the rate limit only slows it.
+- The first puzzle's answers were public in this repo's history.
 - A correct answer missing from the list scores 0.
 
 ## Answer sources (checked 28 Dec 2026)

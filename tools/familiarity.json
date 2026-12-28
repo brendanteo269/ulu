@@ -213,7 +213,171 @@
     "article": "Tuas Crescent MRT station"
    }
   ],
-  "Name an island that is part of Singapore (not the main one)": [
+  "Name an HDB town or estate": [
+   {
+    "name": "Tampines",
+    "points": 10,
+    "views": 70527,
+    "article": "Tampines"
+   },
+   {
+    "name": "Geylang",
+    "points": 10,
+    "views": 37546,
+    "article": "Geylang"
+   },
+   {
+    "name": "Ang Mo Kio",
+    "points": 10,
+    "views": 31590,
+    "article": "Ang Mo Kio"
+   },
+   {
+    "name": "Central Area",
+    "points": 30,
+    "views": 29386,
+    "article": "Central Area, Singapore"
+   },
+   {
+    "name": "Kallang/Whampoa",
+    "points": 30,
+    "views": 23444,
+    "article": "Kallang"
+   },
+   {
+    "name": "Woodlands",
+    "points": 30,
+    "views": 22348,
+    "article": "Woodlands, Singapore"
+   },
+   {
+    "name": "Bukit Merah",
+    "points": 30,
+    "views": 21586,
+    "article": "Bukit Merah"
+   },
+   {
+    "name": "Punggol",
+    "points": 30,
+    "views": 19729,
+    "article": "Punggol"
+   },
+   {
+    "name": "Yishun",
+    "points": 60,
+    "views": 19613,
+    "article": "Yishun"
+   },
+   {
+    "name": "Tengah",
+    "points": 100,
+    "views": 18944,
+    "article": "Tengah, Singapore"
+   },
+   {
+    "name": "Bishan",
+    "points": 60,
+    "views": 18359,
+    "article": "Bishan, Singapore"
+   },
+   {
+    "name": "Toa Payoh",
+    "points": 60,
+    "views": 18352,
+    "article": "Toa Payoh"
+   },
+   {
+    "name": "Queenstown",
+    "points": 60,
+    "views": 18134,
+    "article": "Queenstown, Singapore"
+   },
+   {
+    "name": "Bukit Timah",
+    "points": 15,
+    "views": 17840,
+    "article": "Bukit Timah"
+   },
+   {
+    "name": "Sembawang",
+    "points": 60,
+    "views": 16083,
+    "article": "Sembawang"
+   },
+   {
+    "name": "Choa Chu Kang",
+    "points": 60,
+    "views": 15234,
+    "article": "Choa Chu Kang"
+   },
+   {
+    "name": "Bedok",
+    "points": 60,
+    "views": 14421,
+    "article": "Bedok"
+   },
+   {
+    "name": "Clementi",
+    "points": 60,
+    "views": 13500,
+    "article": "Clementi, Singapore"
+   },
+   {
+    "name": "Hougang",
+    "points": 85,
+    "views": 13493,
+    "article": "Hougang"
+   },
+   {
+    "name": "Sengkang",
+    "points": 85,
+    "views": 13216,
+    "article": "Sengkang"
+   },
+   {
+    "name": "Bukit Batok",
+    "points": 85,
+    "views": 12970,
+    "article": "Bukit Batok"
+   },
+   {
+    "name": "Jurong East",
+    "points": 85,
+    "views": 11929,
+    "article": "Jurong East"
+   },
+   {
+    "name": "Bukit Panjang",
+    "points": 85,
+    "views": 11832,
+    "article": "Bukit Panjang"
+   },
+   {
+    "name": "Pasir Ris",
+    "points": 85,
+    "views": 11765,
+    "article": "Pasir Ris"
+   },
+   {
+    "name": "Serangoon",
+    "points": 85,
+    "views": 11300,
+    "article": "Serangoon"
+   },
+   {
+    "name": "Marine Parade",
+    "points": 85,
+    "views": 10844,
+    "article": "Marine Parade"
+   },
+   {
+    "name": "Jurong West",
+    "points": 85,
+    "views": 9295,
+    "article": "Jurong West"
+   }
+  ],
+  "Name an offshore island of Singapore": [
    {
     "name": "Sentosa",
     "points": 10,
@@ -525,170 +689,6 @@
     "points": 85,
     "views": 0,
     "article": null
-   }
-  ],
-  "Name an HDB town": [
-   {
-    "name": "Tampines",
-    "points": 10,
-    "views": 70527,
-    "article": "Tampines"
-   },
-   {
-    "name": "Geylang",
-    "points": 10,
-    "views": 37546,
-    "article": "Geylang"
-   },
-   {
-    "name": "Ang Mo Kio",
-    "points": 10,
-    "views": 31590,
-    "article": "Ang Mo Kio"
-   },
-   {
-    "name": "Central Area",
-    "points": 30,
-    "views": 29386,
-    "article": "Central Area, Singapore"
-   },
-   {
-    "name": "Kallang/Whampoa",
-    "points": 30,
-    "views": 23444,
-    "article": "Kallang"
-   },
-   {
-    "name": "Woodlands",
-    "points": 30,
-    "views": 22348,
-    "article": "Woodlands, Singapore"
-   },
-   {
-    "name": "Bukit Merah",
-    "points": 30,
-    "views": 21586,
-    "article": "Bukit Merah"
-   },
-   {
-    "name": "Punggol",
-    "points": 30,
-    "views": 19729,
-    "article": "Punggol"
-   },
-   {
-    "name": "Yishun",
-    "points": 60,
-    "views": 19613,
-    "article": "Yishun"
-   },
-   {
-    "name": "Tengah",
-    "points": 100,
-    "views": 18944,
-    "article": "Tengah, Singapore"
-   },
-   {
-    "name": "Bishan",
-    "points": 60,
-    "views": 18359,
-    "article": "Bishan, Singapore"
-   },
-   {
-    "name": "Toa Payoh",
-    "points": 60,
-    "views": 18352,
-    "article": "Toa Payoh"
-   },
-   {
-    "name": "Queenstown",
-    "points": 60,
-    "views": 18134,
-    "article": "Queenstown, Singapore"
-   },
-   {
-    "name": "Bukit Timah",
-    "points": 15,
-    "views": 17840,
-    "article": "Bukit Timah"
-   },
-   {
-    "name": "Sembawang",
-    "points": 60,
-    "views": 16083,
-    "article": "Sembawang"
-   },
-   {
-    "name": "Choa Chu Kang",
-    "points": 60,
-    "views": 15234,
-    "article": "Choa Chu Kang"
-   },
-   {
-    "name": "Bedok",
-    "points": 60,
-    "views": 14421,
-    "article": "Bedok"
-   },
-   {
-    "name": "Clementi",
-    "points": 60,
-    "views": 13500,
-    "article": "Clementi, Singapore"
-   },
-   {
-    "name": "Hougang",
-    "points": 85,
-    "views": 13493,
-    "article": "Hougang"
-   },
-   {
-    "name": "Sengkang",
-    "points": 85,
-    "views": 13216,
-    "article": "Sengkang"
-   },
-   {
-    "name": "Bukit Batok",
-    "points": 85,
-    "views": 12970,
-    "article": "Bukit Batok"
-   },
-   {
-    "name": "Jurong East",
-    "points": 85,
-    "views": 11929,
-    "article": "Jurong East"
-   },
-   {
-    "name": "Bukit Panjang",
-    "points": 85,
-    "views": 11832,
-    "article": "Bukit Panjang"
-   },
-   {
-    "name": "Pasir Ris",
-    "points": 85,
-    "views": 11765,
-    "article": "Pasir Ris"
-   },
-   {
-    "name": "Serangoon",
-    "points": 85,
-    "views": 11300,
-    "article": "Serangoon"
-   },
-   {
-    "name": "Marine Parade",
-    "points": 85,
-    "views": 10844,
-    "article": "Marine Parade"
-   },
-   {
-    "name": "Jurong West",
-    "points": 85,
-    "views": 9295,
-    "article": "Jurong West"
    }
   ]
  }

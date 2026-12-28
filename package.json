@@ -1,0 +1,7 @@
+{
+  "name": "ulu",
+  "private": true,
+  "scripts": { "dev": "node dev.mjs", "test": "node --test", "seed": "node db/seed.mjs", "deploy": "wrangler deploy" },
+  "dependencies": { "@neondatabase/serverless": "1.2.2" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

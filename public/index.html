@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd43b">
+<title>Ulu: how ulu can you go?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Ulu</h1>
+  <p id="tagline">How ulu can you go?</p>
+
+  <div id="route">
+    <div id="track"><span id="you"></span></div>
+    <p id="ends"><span>Dhoby Ghaut</span><span>Lim Chu Kang</span></p>
+  </div>
+  <p id="place">You're at Dhoby Ghaut</p>
+
+  <section id="card">
+    <div id="timer" hidden>
+      <p id="count"></p>
+      <p id="clock"></p>
+      <progress id="left" max="20" value="20" aria-label="Seconds left"></progress>
+    </div>
+    <h2 id="question" hidden></h2>
+    <p id="status" aria-live="polite">Name something Singaporean. The rarer your answer, the further from town you travel. 20 seconds a question.</p>
+    <form id="form" hidden>
+      <input id="answer" maxlength="60" aria-label="Your answer" placeholder="Type your answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+      <button>Lock in</button>
+    </form>
+    <div id="suggest" hidden>
+      <button id="yes" type="button"></button>
+      <button id="no" type="button" class="quiet">No, let me retype</button>
+    </div>
+    <button id="next">Start</button>
+  </section>
+
+  <ol id="results"></ol>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
