@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulu: how ulu can you go?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Ulu</h1>
+  <p id="status">7 questions, 20 seconds each. Any correct answer scores. The more ulu (obscure), the more points.</p>
+  <h2 id="question" hidden></h2>
+  <form id="form" hidden>
+    <input id="answer" maxlength="60" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button>Lock in</button>
+  </form>
+  <button id="next">Start</button>
+  <ol id="results"></ol>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
