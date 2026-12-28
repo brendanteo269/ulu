@@ -35,7 +35,7 @@ Short phone session: 20 seconds per question, typed answers. A near miss offers 
 
 - Name "Ulu" and the tagline "How ulu can you go?" stay.
 - "Ulu" means how far out in Singapore you are: a well-connected place like Dhoby Ghaut is the opposite of ulu; Tuas and Lim Chu Kang are ulu. Rarer answers put you further out. The design must carry this idea and be visually stunning.
-- No generated artwork (the owner rejected AI graphics). The game looks like a Singapore school exam paper and ends on a report card (a fictional school), with a track from Dhoby Ghaut to Lim Chu Kang showing how ulu you are.
+- No generated artwork (the owner rejected AI graphics). The look follows a 1963 Singapore report book (red cloth cover, name label, red marks, crossed-out options), foolscap paper, Arial exam type and country erasers, for a fictional school. The result posts you to a place between Dhoby Ghaut and Lim Chu Kang.
 - Colours, type, layout, rank names and the share format are open to replacement.
 
 ## Evidence on Hand

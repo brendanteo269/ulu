@@ -47,5 +47,6 @@ test("page keeps its security policy, holds no answers and injects no HTML", () 
   const js = readFileSync("public/app.js", "utf8");
   assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
   assert.doesNotMatch(html, /unsafe-|<script>|<style>|\son\w+=/i);
+  for (const [, id] of js.matchAll(/\$\("(\w+)"\)/g)) assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|eval\(|Gul Circle/);
 });

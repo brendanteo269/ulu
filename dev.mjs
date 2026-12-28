@@ -11,14 +11,15 @@ const db = {
   answers: async (id) => answers.get(id),
   record: async (result) => console.log("result", result),
 };
-const FILES = { "/": ["index.html", "text/html"], "/app.js": ["app.js", "text/javascript"], "/style.css": ["style.css", "text/css"] };
+const FILES = { "/": ["index.html", "text/html"], "/app.js": ["app.js", "text/javascript"], "/style.css": ["style.css", "text/css"],
+  "/fonts/archivo.woff2": ["fonts/archivo.woff2", "font/woff2"], "/fonts/reenie-beanie.woff2": ["fonts/reenie-beanie.woff2", "font/woff2"] };
 
 createServer(async (req, res) => {
   const url = `http://${req.headers.host}${req.url}`;
   const path = new URL(url).pathname;
   if (FILES[path]) {
     const [file, type] = FILES[path];
-    res.writeHead(200, { "Content-Type": `${type}; charset=utf-8` });
+    res.writeHead(200, { "Content-Type": type.startsWith("text/") ? `${type}; charset=utf-8` : type });
     return res.end(await readFile(new URL(`public/${file}`, import.meta.url)));
   }
   let body = "";

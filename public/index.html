@@ -2,68 +2,91 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b98a5a">
+<meta name="theme-color" content="#cb4432">
 <title>Ulu: how ulu can you go?</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b8382b'/%3E%3Cpath d='M9 7v10a7 7 0 0 0 14 0V7' fill='none' stroke='%231c1513' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <div id="paper">
-    <header>
-      <p class="school">Ulu Primary School</p>
-      <h1 id="title">Ulu</h1>
-      <p id="subtitle">Preliminary Examination: How ulu can you go?</p>
-    </header>
 
-    <ul id="rules">
-      <li>Answer all questions. You have 20 seconds for each.</li>
-      <li>Any correct answer earns marks. The rarer it is, the more marks.</li>
-      <li>Wrong answers may be retried until time is up.</li>
-    </ul>
+<form id="cover">
+  <svg id="arch" viewBox="0 0 400 118" role="img" aria-label="Ulu Primary School">
+    <path id="curve" d="M22 112Q200 -26 378 112" fill="none"/>
+    <text textLength="386" lengthAdjust="spacing"><textPath href="#curve" startOffset="50%" text-anchor="middle">ULU PRIMARY SCHOOL</textPath></text>
+  </svg>
+  <p id="country">Singapore</p>
+  <h1>Ulu</h1>
+  <p id="tagline">How ulu can you go?</p>
+  <label id="plate"><span>Name</span><input id="name" maxlength="18" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+  <button id="begin">Begin examination</button>
+  <p id="rules">Rarer answers send you further from town. 20 seconds each.</p>
+  <p id="coverStatus" aria-live="polite"></p>
+</form>
 
-    <div id="timer" hidden>
-      <p id="count"></p>
-      <p id="clock"></p>
-      <progress id="left" max="20" value="20" aria-label="Seconds left"></progress>
-    </div>
-    <div id="ask" hidden>
-      <h2 id="question"></h2>
-      <p class="marks">[100]</p>
-    </div>
-    <p id="status" aria-live="polite"></p>
-    <form id="form" hidden>
-      <label for="answer">Ans:</label>
-      <input id="answer" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
-      <button>Submit answer</button>
-    </form>
-    <div id="suggest" hidden>
-      <button id="yes" type="button"></button>
-      <button id="no" type="button" class="quiet">No, let me retype</button>
-    </div>
-
-    <div id="report" hidden>
-      <table>
-        <thead><tr><th scope="col">Qn</th><th scope="col">Answer</th><th scope="col">Marks</th><th scope="col">Grade</th></tr></thead>
-        <tbody id="results"></tbody>
-        <tfoot><tr><th scope="row" colspan="2">Total</th><td id="total"></td><td id="grade"></td></tr></tfoot>
-      </table>
-      <div id="route">
-        <p id="place"></p>
-        <div id="track"><span id="you"></span></div>
-        <p id="ends"><span>Dhoby Ghaut</span><span>Lim Chu Kang</span></p>
-      </div>
-      <p class="label">Form teacher's remarks</p>
-      <p id="remarks"></p>
-      <p class="sign">Parent's signature</p>
-    </div>
-
-    <button id="next">You may begin</button>
+<main id="paper" hidden>
+  <div id="margin" aria-hidden="true"></div>
+  <header id="slip"><span id="pupil"></span><span id="date"></span></header>
+  <div id="top">
+    <p id="count"></p>
+    <p id="clock"><b id="left"></b> <span>sec left</span></p>
   </div>
+  <h2 id="question"></h2>
+  <p id="worth">[100]</p>
+  <p id="tries"></p>
+  <form id="form">
+    <input id="answer" maxlength="60" aria-label="Your answer" placeholder="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+    <button>Submit</button>
+  </form>
+  <p id="status" aria-live="polite"></p>
+  <div id="suggest" hidden>
+    <button id="yes" type="button"></button>
+    <button id="no" type="button" class="quiet">No, let me retype</button>
+  </div>
+  <div id="marked" hidden>
+    <p id="written"></p>
+    <p id="mark"><svg viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M70 8C34 2 8 22 8 50s26 44 56 42 50-20 48-46S84 8 48 14"/></svg><b id="points"></b></p>
+    <p id="comment"></p>
+    <button id="next" type="button"></button>
+  </div>
+  <div class="erasers" aria-hidden="true"></div>
 </main>
+
+<main id="report" hidden>
+  <section id="posting">
+    <h2>Posted to</h2>
+    <p id="place"></p>
+    <ol id="stops"></ol>
+    <button id="share" type="button">Share result</button>
+    <p id="shareStatus" aria-live="polite"></p>
+  </section>
+  <section id="marks">
+    <h2>Record of marks</h2>
+    <p class="field"><span>Name</span><b id="rname"></b></p>
+    <p class="field"><span>Date</span><b id="rdate"></b></p>
+    <table>
+      <thead><tr><th scope="col">Subjects</th><th scope="col">Max marks</th><th scope="col">Marks obtained</th></tr></thead>
+      <tbody id="results"></tbody>
+      <tfoot>
+        <tr><th scope="row">Total</th><td id="max"></td><td id="total"></td></tr>
+        <tr><th scope="row">Percentage</th><td></td><td id="percent"></td></tr>
+        <tr><th scope="row">Grade</th><td></td><td id="grade"></td></tr>
+      </tfoot>
+    </table>
+  </section>
+  <section id="remarks">
+    <h2>Remarks</h2>
+    <p id="remark"></p>
+    <p id="verdict">Final result: <span id="pass">Passed</span> / <span id="fail">Failed</span></p>
+    <p class="field"><span>Form teacher</span><b class="purple">Mdm Ulu</b></p>
+    <p class="field"><span>Parent's signature</span><b></b></p>
+    <div class="erasers" aria-hidden="true"></div>
+  </section>
+</main>
+
 <script src="app.js"></script>
 </body>
 </html>
