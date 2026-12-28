@@ -4,17 +4,17 @@
 const $ = (id) => document.getElementById(id);
 let puzzle, i = 0, scores = [], timer, round;
 
-// Town to ulu: share of the maximum score needed to reach each stop.
-const STOPS = [[0, "Dhoby Ghaut"], [0.12, "Toa Payoh"], [0.25, "Bedok"], [0.4, "Jurong East"], [0.55, "Tuas"], [0.7, "Lim Chu Kang"]];
-
-// Moves the marker and returns the furthest stop reached.
-function travel() {
-  const share = scores.reduce((a, b) => a + b, 0) / (puzzle.questions.length * 100);
-  const place = STOPS.findLast(([need]) => share >= need)[1];
-  $("you").style.setProperty("--at", `${Math.min(share / 0.7, 1) * 100}%`);
-  $("place").textContent = `You're at ${place}`;
-  return place;
-}
+// Town to ulu: share of the maximum score needed to reach each stop, and what the teacher writes there.
+const STOPS = [
+  [0, "Dhoby Ghaut", "Never left town. Please see me."],
+  [0.12, "Toa Payoh", "Can do better. Explore more."],
+  [0.25, "Bedok", "Fair effort. Some heartland knowledge."],
+  [0.4, "Jurong East", "Good. Has clearly been past Clementi."],
+  [0.55, "Tuas", "Very good. Knows the far corners."],
+  [0.7, "Lim Chu Kang", "Outstanding. Extremely ulu."],
+];
+const GRADES = [[85, "A1"], [65, "B3"], [50, "C5"], [35, "D7"], [15, "E8"], [0, "F9"]];
+const grade = (marks) => GRADES.find(([need]) => marks >= need)[1];
 
 async function api(path, body) {
   const options = body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
@@ -35,8 +35,8 @@ function show() {
   tick();
   $("status").textContent = "";
   $("question").textContent = puzzle.questions[i];
-  $("question").hidden = $("form").hidden = $("timer").hidden = false;
-  $("tagline").hidden = true;
+  $("ask").hidden = $("form").hidden = $("timer").hidden = false;
+  $("rules").hidden = true;
   $("suggest").hidden = $("next").hidden = true;
   $("answer").value = "";
   $("answer").focus();
@@ -88,28 +88,35 @@ function score(name, points) {
   clearInterval(timer);
   round.done = true;
   scores.push(points);
-  const li = document.createElement("li");
-  const who = document.createElement("span"), worth = document.createElement("span");
-  who.textContent = name;
-  worth.textContent = points;
-  li.append(who, worth);
-  $("results").append(li);
+  const row = $("results").insertRow();
+  for (const text of [i + 1, name, points, grade(points)]) row.insertCell().textContent = text;
   $("form").hidden = $("suggest").hidden = true;
   $("next").hidden = false;
-  travel();
-  $("status").textContent = points ? `+${points}` : "Time is up. 0.";
-  $("next").textContent = ++i < puzzle.questions.length ? "Next" : "See how ulu";
+  $("status").textContent = points ? `${points} / 100` : "Time is up. 0 / 100";
+  $("next").textContent = ++i < puzzle.questions.length ? "Next question" : "Collect report card";
   $("next").focus();
 }
 
 function finish() {
   const total = scores.reduce((a, b) => a + b, 0);
   const max = puzzle.questions.length * 100;
-  const place = travel();
-  $("question").hidden = $("timer").hidden = true;
-  $("status").textContent = `${total} of ${max} points.`;
+  const part = total / max;
+  const stop = STOPS.findLast(([need]) => part >= need);
+  const [, place, remarks] = stop;
+  $("ask").hidden = $("timer").hidden = true;
+  $("status").textContent = "";
+  document.body.classList.add("done");
+  $("title").textContent = "Report Card";
+  $("subtitle").textContent = `Ulu examination, ${puzzle.day}`;
+  $("report").hidden = false;
+  $("total").textContent = `${total}/${max}`;
+  $("grade").textContent = grade(part * 100);
+  $("place").textContent = `How ulu: ${place}`;
+  $("remarks").textContent = remarks;
+  // next frame, so the marker is seen travelling out from town
+  requestAnimationFrame(() => requestAnimationFrame(() => $("you").style.setProperty("--at", `${Math.min(part / 0.7, 1) * 100}%`)));
   const share = `Ulu ${total}/${max}, made it to ${place} ${scores.map((p) => (p >= 85 ? "🟥" : p >= 30 ? "🟨" : p ? "⬜" : "⬛")).join("")} ${location.origin}`;
-  $("next").textContent = "Copy result";
+  $("next").textContent = "Copy report card";
   $("next").onclick = () => navigator.clipboard.writeText(share)
     .then(() => ($("next").textContent = "Copied"), () => ($("status").textContent = share));
 }
