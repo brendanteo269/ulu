@@ -6,7 +6,11 @@ const { QUESTIONS, norm, buildLookup } = require("./app.js");
 test("7 questions, no duplicate answers, only known point tiers", () => {
   assert.strictEqual(buildLookup(QUESTIONS).length, 7);
   for (const [, tiers] of QUESTIONS)
-    for (const points of Object.keys(tiers)) assert.ok(["10", "30", "60", "85", "100"].includes(points));
+    for (const points of Object.keys(tiers)) assert.ok(["10", "15", "30", "60", "85", "100"].includes(points));
+});
+
+test("each question has exactly one 100-point answer", () => {
+  for (const [question, tiers] of QUESTIONS) assert.strictEqual(tiers[100].split(",").length, 1, question);
 });
 
 test("lookup ignores case, spaces and punctuation", () => {
