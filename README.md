@@ -26,6 +26,18 @@ Merging deploys the page.
 
 ## Known limits
 
-- Answer lists and point values are a hand-picked draft, not fully fact-checked.
+- Point values are hand-picked, not from real player data.
 - Answers are visible in `app.js`, so players can peek.
 - A correct answer missing from the list scores 0.
+
+## Answer sources (checked 28 Dec 2026)
+
+- MRT: [East–West line](https://en.wikipedia.org/wiki/East%E2%80%93West_MRT_line)
+- HDB towns and estates: [New towns of Singapore](https://en.wikipedia.org/wiki/New_towns_of_Singapore)
+- National Day songs: [National Day Parade](https://en.wikipedia.org/wiki/National_Day_Parade)
+- Islands: [List of islands of Singapore](https://en.wikipedia.org/wiki/List_of_islands_of_Singapore)
+- Singlish: [Singlish vocabulary](https://en.wikipedia.org/wiki/Singlish_vocabulary)
+- Drinks: [Kopi](https://en.wikipedia.org/wiki/Kopi_(drink)), [kopitiam codewords](https://sethlui.com/secret-kopitiam-codewords-singapore/)
+- Food: [Singaporean cuisine](https://en.wikipedia.org/wiki/Singaporean_cuisine)
+
+Mostly Wikipedia, and some long pages were only partly readable. Missing an answer? Open an issue.
