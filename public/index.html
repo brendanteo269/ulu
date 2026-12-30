@@ -13,6 +13,49 @@
 </head>
 <body>
 
+<svg id="sprites" width="0" height="0" aria-hidden="true">
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a0"/><stop offset=".35" stop-color="#f5b81c"/><stop offset=".6" stop-color="#ff8a5c"/><stop offset="1" stop-color="#d63a8a"/></linearGradient>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M6 21V4H18L15 8.500L18 13H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="kuti1" viewBox="0 0 64 64">
+    <path d="M5 32C13 14 35 13 45 29L58 18Q53 32 58 46L45 35C35 51 13 50 5 32Z" fill="#5dbb63" fill-opacity=".85" stroke="#2f7d3a" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="15" cy="29" r="2.6" fill="#f1ead9" stroke="#2f7d3a" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="kuti2" viewBox="0 0 64 64">
+    <path d="M32 26C24 5 3 7 5 23C6 32 16 35 26 34C14 37 10 45 16 52C22 58 30 50 32 42C34 50 42 58 48 52C54 45 50 37 38 34C48 35 58 32 59 23C61 7 40 5 32 26Z" fill="#f0609e" fill-opacity=".85" stroke="#a82361" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M32 24V46M31 23Q28 13 23 10M33 23Q36 13 41 10" fill="none" stroke="#a82361" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#ffd0e4" stroke="#a82361" stroke-width="1.2"><circle cx="16" cy="22" r="5"/><circle cx="48" cy="22" r="5"/><circle cx="21" cy="46" r="3.5"/><circle cx="43" cy="46" r="3.5"/></g>
+  </symbol>
+  <symbol id="kuti3" viewBox="0 0 64 64">
+    <g transform="rotate(35 32 32)" stroke-linejoin="round">
+      <path d="M32 2C36 2 38 9 38 21L62 38V45L38 38L36.5 50L45 56V61L32 58L19 61V56L27.5 50L26 38L2 45V38L26 21C26 9 28 2 32 2Z" fill="#2f8fe0" fill-opacity=".88" stroke="#134f8f" stroke-width="2"/>
+      <path d="M38 27L62 41V45L38 38ZM26 27L2 41V45L26 38Z" fill="#ffd23f" stroke="#134f8f" stroke-width="1.2"/>
+      <path d="M28.5 12Q32 7 35.5 12L35 16H29Z" fill="#dff2ff"/>
+      <path d="M32 21V52" stroke="#dff2ff" stroke-width="2.5" stroke-dasharray="1.5 3.5"/>
+    </g>
+  </symbol>
+  <symbol id="kuti4" viewBox="0 0 64 64">
+    <path d="M30 4h4v5h8v14h-6v3h12v3h8v16h-7v-9h-3v10h-3v14h-9v-12h-4v12h-9v-14h-3v-10h-3v9h-7v-16h8v-3h12v-3h-6v-14h8z" fill="#ff7a1a" fill-opacity=".9" stroke="#8f3300" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M25 13H39V18H25Z" fill="#1c1513"/><path d="M27 15.500H31M33 15.500H37" stroke="#5ff7ff" stroke-width="2.5"/>
+    <path d="M34 28L27 37H31.500L29.5 44L37 34.500H32.500Z" fill="#fff36b" stroke="#8f3300" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M23 52H29M35 52H41M10 40H14M50 40H54" stroke="#ffd9a8" stroke-width="2"/>
+    <g fill="#fff"><circle cx="12" cy="33" r="1.2"/><circle cx="52" cy="33" r="1.2"/><circle cx="41" cy="41" r="1.2"/><circle cx="23" cy="31" r="1.2"/><circle cx="25" cy="57" r="1.2"/><circle cx="39" cy="56" r="1.2"/></g>
+  </symbol>
+  <symbol id="kuti5" viewBox="0 0 64 64">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 12L40 5L44 14L51 10L51 20L59 21L52 28L56 35L45 35M17 42L8 40L12 48L6 54L16 55L18 62L25 57" fill="#e0287d" stroke="#7a1030" stroke-width="1.5"/>
+      <path d="M24 20C42 12 56 22 43 32C31 40 13 39 16 49C19 58 36 57 50 50" fill="none" stroke="#7a1030" stroke-width="13"/>
+      <path d="M24 20C42 12 56 22 43 32C31 40 13 39 16 49C19 58 36 57 50 50" fill="none" stroke="url(#gold)" stroke-width="9.5"/>
+      <path d="M34 17.500V21M41 19V23M43 27L46 30M36 33L38 37M28 35L29 39M20 38L22 42M15 47H19M22 53L21 56M30 53V57M38 51L39 55" stroke="#7a1030" stroke-width="1.3"/>
+      <path d="M48 46L61 38L56 47L63 51L54 53L55 61L47 54Z" fill="#e0287d" stroke="#7a1030" stroke-width="1.5"/>
+      <path d="M23 12L27 1L30 11L36 6L33 17Q34 27 24 29L14 28L4 31L9 25L3 22Q5 15 14 15Z" fill="url(#gold)" stroke="#7a1030" stroke-width="2"/>
+      <path d="M9 25L18 24M6 20Q1 13 5 8M22 30Q20 35 23 38" fill="none" stroke="#7a1030" stroke-width="1.6"/>
+      <circle cx="21" cy="18.5" r="2.8" fill="#fff"/><circle cx="20.3" cy="18.7" r="1.4" fill="#1c1513"/>
+    </g>
+    <path class="glint" d="M55 4L56.5 8.500L61 10L56.5 11.500L55 16L53.5 11.500L49 10L53.5 8.500Z" fill="#fff" stroke="#d99a00" stroke-width=".8"/>
+    <path class="glint late" d="M35 40L36.2 43.800L40 45L36.2 46.200L35 50L33.8 46.200L30 45L33.8 43.800Z" fill="#fff" stroke="#d99a00" stroke-width=".8"/>
+  </symbol>
+</svg>
+
 <form id="cover">
   <svg id="arch" viewBox="0 0 400 118" role="img" aria-label="Ulu Primary School">
     <path id="curve" d="M22 112Q200 -26 378 112" fill="none"/>
@@ -21,38 +64,51 @@
   <p id="country">Singapore</p>
   <h1>Ulu</h1>
   <p id="tagline">How ulu can you go?</p>
-  <label id="plate"><span>Name</span><input id="name" maxlength="18" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+  <div id="plate">
+    <label><span>Name</span><input id="name" maxlength="18" placeholder="Ah Boy" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"></label>
+    <h2>Instructions to candidates</h2>
+    <ol>
+      <li>Answer all 5 questions, 20 seconds each.</li>
+      <li>Rarer answers score more and send you further from town.</li>
+      <li>One try a day.</li>
+    </ol>
+  </div>
   <button id="begin">Begin examination</button>
-  <p id="rules">Rarer answers send you further from town. 20 seconds each.</p>
   <p id="coverStatus" aria-live="polite"></p>
 </form>
 
 <main id="paper" hidden>
-  <div id="margin" aria-hidden="true"></div>
-  <header id="slip"><span id="pupil"></span><span id="date"></span></header>
-  <div id="top">
-    <p id="count"></p>
-    <p id="clock"><b id="left"></b> <span>sec left</span></p>
+  <div id="margin" aria-hidden="true"><span>Do not write in this margin</span></div>
+  <div id="ruler" aria-hidden="true"><div><i></i><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+  <header id="slip"><p>Name: <span id="pupil"></span></p><p id="clock">Time left: <b id="left"></b> s</p></header>
+  <p id="rubric">Write your answer in the space provided. The rarer your answer, the more marks. <b>(100 marks)</b></p>
+  <div id="item">
+    <span id="number"></span>
+    <h2 id="question"></h2>
+    <p id="worth" aria-hidden="true"><b id="got"></b><span>100</span></p>
   </div>
-  <h2 id="question"></h2>
-  <p id="worth">[100]</p>
   <p id="tries"></p>
   <form id="form">
-    <input id="answer" maxlength="60" aria-label="Your answer" placeholder="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+    <label for="answer">Ans:</label>
+    <input id="answer" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+    <p id="status" aria-live="polite"></p>
     <button>Submit</button>
   </form>
-  <p id="status" aria-live="polite"></p>
   <div id="suggest" hidden>
     <button id="yes" type="button"></button>
     <button id="no" type="button" class="quiet">No, let me retype</button>
   </div>
   <div id="marked" hidden>
     <p id="written"></p>
-    <p id="mark"><svg viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M70 8C34 2 8 22 8 50s26 44 56 42 50-20 48-46S84 8 48 14"/></svg><b id="points"></b></p>
+    <div id="award">
+      <p id="mark"><svg viewBox="0 0 120 100" aria-hidden="true"><path pathLength="1" d="M70 8C34 2 8 22 8 50s26 44 56 42 50-20 48-46S84 8 48 14"/><path class="twice" pathLength="1" d="M50 3C92-3 116 20 114 53S84 98 52 95 1 73 4 45 32 4 68 6"/></svg><b id="points"></b></p>
+      <div id="prize" aria-hidden="true"></div>
+    </div>
     <p id="comment"></p>
     <button id="next" type="button"></button>
   </div>
-  <div class="erasers" aria-hidden="true"></div>
+  <div class="kuti" aria-hidden="true"></div>
+  <footer id="foot"><span id="count"></span><span id="turn" aria-hidden="true"></span></footer>
 </main>
 
 <main id="report" hidden>
@@ -60,22 +116,41 @@
     <h2>Posted to</h2>
     <p id="place"></p>
     <ol id="stops"></ol>
+    <dl id="figures">
+      <div><dt>Marks</dt><dd><div id="penned"><p id="ink"><b id="score"></b><span id="note"></span></p><svg id="pen" viewBox="0 0 60 60" aria-hidden="true"><path d="M1 59L5 46L14 55Z" fill="#1c1513"/><path d="M5 46L43 8L52 17L14 55Z" fill="#cf1f1f"/><path d="M43 8L48 3Q53 2 57 7Q58 11 57 12L52 17Z" fill="#1c1513"/><path d="M11 46L43 14" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg></div>out of <span id="outOf"></span></dd></div>
+      <div><dt>Percentile</dt><dd><b id="percentile"></b><span id="ahead"></span></dd></div>
+    </dl>
+    <div id="standing">
+    <p class="field"><span>Position in class</span><b id="position"></b></p>
+    <div id="graph">
+      <div id="plot" aria-hidden="true"><i id="whisker"></i><i id="box"></i><i id="middle"></i><i id="me"></i><b id="meLabel"></b></div>
+      <div id="scale" aria-hidden="true"></div>
+      <dl id="summary"></dl>
+    </div>
     <button id="share" type="button">Share result</button>
     <p id="shareStatus" aria-live="polite"></p>
+    <div id="shared" hidden>
+      <img id="picture" width="1080" height="1350">
+      <button id="copyImage" type="button" class="quiet" aria-live="polite">Copy image</button>
+      <button id="saveImage" type="button" class="quiet">Save image</button>
+    </div>
+    <p id="again"></p>
+    </div>
   </section>
   <section id="marks">
     <h2>Record of marks</h2>
     <p class="field"><span>Name</span><b id="rname"></b></p>
     <p class="field"><span>Date</span><b id="rdate"></b></p>
     <table>
-      <thead><tr><th scope="col">Subjects</th><th scope="col">Max marks</th><th scope="col">Marks obtained</th></tr></thead>
+      <thead><tr><th scope="col">Subjects</th><th scope="col">Marks obtained</th></tr></thead>
       <tbody id="results"></tbody>
       <tfoot>
-        <tr><th scope="row">Total</th><td id="max"></td><td id="total"></td></tr>
-        <tr><th scope="row">Percentage</th><td></td><td id="percent"></td></tr>
-        <tr><th scope="row">Grade</th><td></td><td id="grade"></td></tr>
+        <tr><th scope="row">Total out of <span id="max"></span></th><td id="total"></td></tr>
+        <tr><th scope="row">Percentage</th><td id="percent"></td></tr>
+        <tr><th scope="row">Grade</th><td id="grade"></td></tr>
       </tfoot>
     </table>
+    <p id="sheetStatus" aria-live="polite"></p>
   </section>
   <section id="remarks">
     <h2>Remarks</h2>
@@ -83,7 +158,8 @@
     <p id="verdict">Final result: <span id="pass">Passed</span> / <span id="fail">Failed</span></p>
     <p class="field"><span>Form teacher</span><b class="purple">Mdm Ulu</b></p>
     <p class="field"><span>Parent's signature</span><b></b></p>
-    <div class="erasers" aria-hidden="true"></div>
+    <div class="kuti" aria-hidden="true"></div>
+    <p id="credit">Made by <a href="https://brendanteo.vercel.app" target="_blank" rel="noopener">Brendan Teo</a></p>
   </section>
 </main>
 

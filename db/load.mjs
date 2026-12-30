@@ -2,8 +2,6 @@
 import { readFileSync } from "node:fs";
 import { norm } from "../worker/api.mjs";
 
-export const FIRST_PUZZLE = [2, 31, 12, 41, 11, 33, 81];
-
 export function load(file = new URL("../private/master.json", import.meta.url)) {
   const questions = JSON.parse(readFileSync(file, "utf8"));
   const answers = new Map(); // question id -> key -> { name, points }

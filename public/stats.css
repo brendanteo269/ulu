@@ -1,0 +1,44 @@
+/* The owner's stats page: the game's paper, ink and pen, kept plain. */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --ink: #1c1513; --soft: #5f564e; --rule: #ddd8d2; --pen: #1b3a9c; --pale: #8fa1d6; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #fdfefe; color: var(--ink); font: 1rem/1.4 Arial, Helvetica, sans-serif; }
+main { max-width: 34rem; margin: auto; padding: 1.25rem 1rem 3rem; }
+h1, h2 { margin: 0; font-family: Archivo, Arial, sans-serif; line-height: 1.2; }
+h1 { font-size: 1.5rem; }
+h2 { margin-top: 2.25rem; font-size: 1.1rem; }
+p, dl, dd, ol { margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+#status:not(:empty) { margin-top: 1rem; }
+.note { margin-top: .15rem; color: var(--soft); font-size: .875rem; }
+
+#tiles { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+#tiles dt { color: var(--soft); font-size: .875rem; }
+#tiles dd { font: 700 1.75rem/1.2 Archivo, Arial, sans-serif; }
+#uncounted { margin-top: .75rem; }
+
+.columns { display: flex; align-items: flex-end; height: 9rem; margin-top: .75rem; }
+.columns > * { flex: 1; max-width: 3rem; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.columns i { width: calc(100% - 2px); max-width: 24px; border-radius: 4px 4px 0 0; background: var(--pale); }
+.columns b { font-size: .8rem; }
+.columns span { width: 100%; padding-top: .25rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: .8rem; text-align: center; }
+#days button { cursor: pointer; }
+#days [aria-pressed=true] i, #hours i.top { background: var(--pen); }
+#days [aria-pressed=true] span { color: var(--ink); font-weight: 700; }
+#hours { height: 6rem; border-bottom: 1px solid var(--rule); }
+#hours > * { max-width: none; }
+#clock { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: .25rem; color: var(--soft); font-size: .8rem; }
+
+#questions, #funnel { list-style: none; }
+#took span { display: block; }
+#questions li, #funnel li, #took { margin-top: 1rem; }
+.bar { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; }
+.track { flex: 1; }
+.track i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--pen); }
+.bar b { width: 4rem; text-align: right; }
+
+#wrong { width: 100%; margin-top: .5rem; border-collapse: collapse; }
+#wrong td { padding: .5rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+#wrong td:first-child { width: 2.75rem; color: var(--soft); }
+#wrong td:last-child { width: 3rem; text-align: right; font-weight: 700; }

@@ -12,7 +12,7 @@ People in Singapore, friends of each other, who open a shared link on their phon
 
 ## Product Purpose
 
-A daily Singapore guessing game, built in public. Any correct answer scores; the more ulu (obscure) the answer, the more points. The target is 5 questions a day, rotating daily.
+A daily Singapore guessing game, built in public. Any correct answer scores; the more ulu (obscure) the answer, the more points. 5 questions a day from different categories, one try a day per phone.
 
 ## Positioning
 
@@ -24,18 +24,17 @@ Short phone session: 20 seconds per question, typed answers. A near miss offers 
 
 ## Capabilities and Constraints
 
-- Live today: one puzzle of 7 questions, no daily rotation.
-- Wanted (not built): 5 questions a day with daily rotation. The master file has 100 questions, but only 7 have points and can be played.
+- Live: 5 questions a day (the first paper, 2026-12-28, has 7), approved by the owner on Telegram the evening before. The master file has 100 questions; 36 have points and can be played.
 - The page must never contain answers; the server scores each guess.
 - Cloudflare Worker and Neon Postgres. The page is static HTML, CSS and JS under a strict Content Security Policy (no third-party assets; fonts would need a `font-src 'self'` addition).
 - No accounts or cookies.
-- Open: how scores and rank thresholds map to 5 questions (today they assume 700 maximum).
+- Ranks and grades are a share of the maximum, so they work for any number of questions.
 
 ## Brand Commitments
 
 - Name "Ulu" and the tagline "How ulu can you go?" stay.
 - "Ulu" means how far out in Singapore you are: a well-connected place like Dhoby Ghaut is the opposite of ulu; Tuas and Lim Chu Kang are ulu. Rarer answers put you further out. The design must carry this idea and be visually stunning.
-- No generated artwork (the owner rejected AI graphics). The look follows a 1963 Singapore report book (red cloth cover, name label, red marks, crossed-out options), foolscap paper, Arial exam type and country erasers, for a fictional school. The result posts you to a place between Dhoby Ghaut and Lim Chu Kang.
+- No generated artwork (the owner rejected AI graphics). The look follows a 1963 Singapore report book (red cloth cover, name label, red marks, crossed-out options), a PSLE exam paper in Arial (Ans line, marks box, right margin) and kuti-kuti (five plastic pieces, each cooler than the last, won by answering; country erasers were rejected as misleading), for a fictional school. Time runs back along a 20 cm ruler, the report shows the class as a box and whisker graph, like Canvas, and wide screens show it all on a wooden school desk. The result posts you to a place between Dhoby Ghaut and Lim Chu Kang.
 - Colours, type, layout, rank names and the share format are open to replacement.
 
 ## Evidence on Hand

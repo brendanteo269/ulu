@@ -1,26 +1,32 @@
 /* After a 1963 Singapore report book (red cloth, black type, oval name label, red marks, purple
-   signatures), ruled foolscap, and exam papers set in Arial. */
+   signatures), a PSLE exam paper set in Arial (Ans line, marks box, margin) and a plastic ruler, all on a
+   wooden school desk (seen on wide screens only: a phone is filled by the paper). */
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: "Reenie Beanie"; src: url(fonts/reenie-beanie.woff2) format("woff2"); font-display: swap; }
+/* the student writes neat school print, the teacher signs everything with a flourish */
+@font-face { font-family: Student; src: url(fonts/edu-sa-beginner.woff2) format("woff2"); font-weight: 400; size-adjust: 74%; font-display: swap; }
+@font-face { font-family: Teacher; src: url(fonts/oooh-baby.woff2) format("woff2"); size-adjust: 88%; font-display: swap; }
 
 :root {
   --cloth: #cb4432; --black: #1c1513; --sheet: #fdfefe; --rule: #a9cbe6; --page: #f1ead9;
   --pen: #1b3a9c; --red: #cf1f1f; --stamp: #5b2a86; --print: #4d443c;
-  --line: 2.25rem; --edge: 4.25rem;
+  --wood: #c9955f; --graphite: #3b3d42;
+  --line: 2.25rem; --edge: 3.25rem;
   --out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--sheet); color: var(--black); font: 1rem/1.4 Arial, Arimo, Helvetica, sans-serif; }
-p, h1, h2, ol { margin: 0; padding: 0; }
+p, h1, h2, ol, ul { margin: 0; padding: 0; }
 ::selection { background: #ffe26a; }
 :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
-button { min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: .3rem; background: var(--pen); color: #fff; font: 700 1.05rem/1 Archivo, Arial, sans-serif; font-stretch: 110%; cursor: pointer; transition: background .15s; }
+input { caret-color: var(--pen); }
+button { min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: .3rem; background: var(--pen); color: #fff; font: 700 1.05rem/1 Archivo, Arial, sans-serif; font-stretch: 110%; cursor: pointer; transition: background .15s, scale .12s var(--out); }
 button:hover { background: #122a75; }
+button:active { scale: .97; }
 button:disabled { opacity: .6; cursor: wait; }
 button.quiet { background: #fff; color: var(--pen); box-shadow: inset 0 0 0 2px var(--pen); }
-#answer, #tries, #written, #slip span, #name, .field b, td span { font-family: "Reenie Beanie", cursive; color: var(--pen); font-weight: 400; }
+#answer, #tries, #written, #slip span, #name, .field b, td span { font-family: Student, cursive; color: var(--pen); font-weight: 400; }
 
 /* cover: the whole screen is the red cloth book */
 #cover {
@@ -37,66 +43,113 @@ button.quiet { background: #fff; color: var(--pen); box-shadow: inset 0 0 0 2px 
 #arch text { font: 800 27px Archivo, Arial, sans-serif; font-stretch: 125%; fill: var(--black); }
 #country, #tagline { font: 800 1.2rem/1.2 Archivo, Arial, sans-serif; font-stretch: 125%; }
 #country { margin-top: -1.5rem; text-transform: uppercase; letter-spacing: .08em; }
-#cover h1 { margin: 2.5rem 0 .5rem; font: 900 clamp(6.5rem, 34vw, 13rem)/.8 Archivo, Arial, sans-serif; font-stretch: 125%; letter-spacing: -.04em; text-transform: uppercase; }
-#plate { position: relative; width: min(100%, 20rem); margin: 2.5rem 0 1rem; }
-#plate span { position: absolute; left: 1.6rem; top: .55rem; font-size: .8rem; color: var(--print); }
-#name { width: 100%; height: 5rem; padding: 1.1rem 1.5rem 0; border: 2px solid #2b2350; border-radius: 3rem; background: #efe3c6; box-shadow: inset 0 2px 5px #0004; font-size: 2.6rem; line-height: 1; text-align: center; }
-#begin { width: min(100%, 20rem); background: var(--black); }
+#cover h1 { margin: 1.75rem 0 .5rem; font: 900 clamp(6.5rem, 34vw, 13rem)/.8 Archivo, Arial, sans-serif; font-stretch: 125%; letter-spacing: -.04em; text-transform: uppercase; animation: further .8s var(--out); }
+@keyframes further { from { font-stretch: 62%; } } /* the name heads out of town */
+/* the pasted name label, with the exam instructions printed on it */
+#plate { width: min(100%, 22rem); margin: 1.75rem 0 1rem; padding: .75rem 1.1rem 1rem; border: 2px solid var(--red); outline: 1px solid var(--red); outline-offset: -.4rem; border-radius: .5rem; background: #fbf6e8; box-shadow: 0 .1rem .2rem #0005; text-align: left; font-size: .95rem; }
+#plate label { display: flex; align-items: flex-end; gap: .75rem; cursor: text; }
+#plate label span { padding-bottom: .25rem; font-weight: 700; }
+#name { flex: 1; min-width: 0; height: 3rem; padding: .5rem 0 0; border: 0; border-bottom: 1px solid var(--black); border-radius: 0; background: none; font-size: 2.3rem; line-height: 1; }
+#name::placeholder { color: #66708a; opacity: 1; }
+#name:focus { outline: 0; border-color: var(--pen); box-shadow: 0 2px 0 var(--pen); }
+#plate h2 { margin-top: 1rem; font-size: .95rem; }
+#plate ol { margin-top: .25rem; padding-left: 1.25rem; }
+#plate li { padding-left: .25rem; margin-top: .2rem; }
+#begin { width: min(100%, 22rem); background: var(--black); }
 #begin:hover { background: #000; }
-#rules, #coverStatus { max-width: 20rem; margin-top: 1rem; font-weight: 700; color: #fff6e0; }
+#coverStatus { max-width: 22rem; font-weight: 700; color: #fff6e0; }
+#coverStatus:not(:empty) { margin-top: 1rem; }
 #cover :focus-visible { outline-color: #fff; }
 
-/* foolscap: everything sits on the ruled lines */
-#paper {
-  position: relative; min-height: 100vh; min-height: 100svh; padding: 0 1.25rem 2rem calc(var(--edge) + 1rem);
-  background: linear-gradient(var(--sheet) calc(var(--line) * 2), #0000 0), repeating-linear-gradient(#0000 0 calc(var(--line) - 1px), var(--rule) 0 var(--line));
+/* short phones: Begin stays on the first screen */
+@media (max-height: 40rem) and (max-width: 44.99rem) {
+  #cover { padding-block: 1rem; }
+  #cover h1 { margin-top: .75rem; font-size: 5.5rem; }
+  #plate { margin: 1rem 0 .75rem; padding-block: .25rem .75rem; }
+  #plate h2 { margin-top: .6rem; }
 }
-#paper > * { max-width: 44rem; }
-/* punched holes */
-#paper::before { content: ""; position: absolute; left: 1.1rem; top: 0; bottom: 0; width: 1.4rem; background: radial-gradient(circle at 50% 50%, #cfd4d8 0 .55rem, #b3babf .6rem, #0000 .68rem) 0 6rem / 100% 18rem repeat-y; }
-/* the margin line fills red as the time goes */
-#margin { position: absolute; left: var(--edge); top: 0; bottom: 0; width: 2px; background: #eb9a9a; }
-#margin::after { content: ""; position: absolute; left: -2px; top: 0; width: 6px; height: 100%; max-height: 100svh; background: var(--red); transform: scaleY(var(--spent, 0)); transform-origin: top; transition: transform 1s linear; }
-#slip { display: flex; justify-content: space-between; gap: 1rem; height: calc(var(--line) * 2); padding-top: calc(var(--line) * .9); }
-#slip span { font-size: 1.7rem; line-height: 1; white-space: nowrap; }
-#top { display: flex; justify-content: space-between; align-items: flex-end; height: calc(var(--line) * 2); line-height: var(--line); }
-#count { font-weight: 700; white-space: nowrap; }
+
+/* a finished page turns over the same way the cover does (a copy of #paper, made in app.js) */
+.turning { position: fixed !important; inset: 0 0 auto; z-index: 1; pointer-events: none; background-color: var(--sheet) !important; transform-origin: left 50vh; animation: turn .55s cubic-bezier(.4, 0, .3, 1) forwards; }
+.turning *, .turning ::after { animation: none !important; transition: none !important; }
+@keyframes turn { to { transform: perspective(1600px) rotateY(-105deg); filter: brightness(.8); } }
+
+/* the exam paper: plain, with a margin on the right that holds the marks box */
+#paper { position: relative; min-height: 100vh; min-height: 100svh; padding: 0 calc(var(--edge) + 1rem) 4.5rem 1.25rem; background: var(--sheet); }
+#margin { position: absolute; right: 0; top: 0; bottom: 0; width: var(--edge); border-left: 1.5px solid var(--black); background: #efeee8; }
+#margin span { position: absolute; left: 50%; top: 21rem; translate: -50%; writing-mode: vertical-rl; white-space: nowrap; font-size: .75rem; color: var(--print); }
+/* the clock: a 20 cm plastic ruler for 20 seconds. The ink line drawn along it runs back to 0. */
+#ruler { height: var(--line); border: 1px solid #b98f1c; border-top: 0; border-radius: 0 0 .25rem .25rem; background: linear-gradient(#ffe88a, #f8d451 70%, #eec23a); box-shadow: 0 .15rem .3rem #0003; }
+#ruler div { position: relative; height: 100%; margin: 0 .8rem; color: var(--black); background: linear-gradient(currentColor 0 0) 100% 100% / 1px .85rem no-repeat, linear-gradient(90deg, currentColor 1px, #0000 0) 0 100% / 25% .85rem repeat-x, linear-gradient(90deg, currentColor 1px, #0000 0) 0 100% / 5% .5rem repeat-x; }
+#ruler span { position: absolute; top: .25rem; translate: -50%; font-size: .75rem; font-weight: 700; line-height: 1; }
+#ruler span:nth-of-type(2) { left: 25%; } #ruler span:nth-of-type(3) { left: 50%; } #ruler span:nth-of-type(4) { left: 75%; } #ruler span:nth-of-type(5) { left: 100%; }
+#ruler i { position: absolute; left: 0; top: calc(100% + 2px); width: calc(var(--left, 1) * 100%); height: 6px; border-radius: 3px; background: var(--pen); transition: width 1s linear; }
+.low #ruler i { background: var(--red); }
+#slip { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; min-height: 3rem; font-size: .9rem; }
+#slip p:first-child { min-width: 0; }
+#slip span { font-size: 1.7rem; line-height: .8; overflow-wrap: anywhere; }
 #clock { white-space: nowrap; }
-#clock b { font: 900 3.4rem/.75 Archivo, Arial, sans-serif; font-stretch: 100%; font-variant-numeric: tabular-nums; }
+#clock b { display: inline-block; min-width: 1.2em; text-align: right; transform-origin: 100% 100%; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .low #clock { color: var(--red); }
-#question { padding-top: var(--line); font-size: clamp(1.65rem, 5.6vw, 2.5rem); font-weight: 700; line-height: calc(var(--line) * 1); text-wrap: balance; }
-@media (min-width: 45rem) { #question { line-height: calc(var(--line) * 1.5); } }
-#worth { line-height: var(--line); text-align: right; font-weight: 700; }
-#tries { min-height: var(--line); font-size: 1.9rem; line-height: var(--line); overflow-wrap: anywhere; }
-s { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
-#form { display: flex; align-items: flex-end; gap: 1rem; }
-#answer { flex: 1; min-width: 0; height: calc(var(--line) * 2); padding: .5rem 0 0; border: 0; border-bottom: 3px solid var(--black); border-radius: 0; background: none; caret-color: var(--pen); font-size: 2.7rem; line-height: 1; }
-#answer:focus { outline: 0; border-color: var(--pen); }
-#answer::placeholder { color: #5f6f8c; opacity: 1; }
-#status { min-height: var(--line); padding-top: .25rem; line-height: var(--line); font-weight: 700; color: var(--red); overflow-wrap: anywhere; }
-#suggest { display: flex; flex-wrap: wrap; gap: .75rem; }
+#rubric { margin-top: 1rem; font-size: .9rem; }
+#item { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); margin-top: 1.5rem; font-size: clamp(1.3rem, 5.4vw, 1.7rem); line-height: 1.35; }
+#question { font: inherit; text-wrap: balance; }
+/* the marks box: marks given on top, marks possible below */
+#worth { position: absolute; top: 0; right: calc((var(--edge) + 1rem) * -1 + (var(--edge) - 2.5rem) / 2); width: 2.5rem; border: 1.5px solid var(--black); background: #fff; font-size: .8rem; line-height: 1.5rem; text-align: center; }
+#got { display: block; height: 1.9rem; border-bottom: 1.5px solid var(--black); font: 400 1.4rem/1.9rem Teacher, cursive; color: var(--red); }
+#tries { min-height: var(--line); margin: .5rem 0 0 2rem; font-size: 1.9rem; line-height: var(--line); overflow-wrap: anywhere; }
+#form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem .6rem; padding-left: 2rem; }
+#answer { flex: 1; min-width: 0; height: 3rem; padding: .5rem 0 0; border: 0; border-bottom: 1.5px solid var(--black); border-radius: 0; background: none; font-size: 2.5rem; line-height: 1; }
+#answer:focus { outline: 0; border-color: var(--pen); box-shadow: 0 1.5px 0 var(--pen); }
+#form button { order: 2; flex: none; min-height: 2.75rem; margin-left: auto; }
+#form::before { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: -1rem; } /* the message and Submit share the next line, above a phone's keyboard */
+#status { order: 1; flex: 1; min-width: 0; align-self: center; line-height: 1.3; font-weight: 700; color: var(--red); overflow-wrap: anywhere; }
+#suggest { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; padding-left: 2rem; }
+#marked { padding-left: 2rem; }
+#foot { position: absolute; left: 1.25rem; right: calc(var(--edge) + 1rem); bottom: 1rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; }
+/* crossed out by a pen, left to right */
+s, .struck { text-decoration: none; background: linear-gradient(var(--ink, currentColor) 0 0) 0 55% / 100% 2px no-repeat; }
+#tries s { animation: strike .3s var(--out); }
+@keyframes strike { from { background-size: 0 2px; } }
+
+/* a fine pen, thickened a little so small marks stay readable */
+#got, #mark b, #comment, #remark, #figures b, #note, td:last-child, .key dt, .field .purple { -webkit-text-stroke: .025em currentColor; }
 
 /* marking */
 #written { font-size: 3rem; line-height: var(--line); padding-top: .5rem; overflow-wrap: anywhere; }
 #mark { position: relative; width: 11rem; height: 9rem; margin: .5rem 0 0 -.75rem; display: grid; place-items: center; color: var(--red); }
 #mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 #mark path { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; animation: draw .55s .1s var(--out) backwards; }
-#mark b { font: 400 6rem/1 "Reenie Beanie", cursive; animation: drop .35s var(--out); }
-#comment, #remark { font: 400 2.2rem/var(--line) "Reenie Beanie", cursive; color: var(--red); }
+#mark .twice { display: none; animation-delay: .5s; }
+.wah #mark .twice { display: inline; } /* the teacher circles a very ulu answer twice */
+#mark b { font: 400 4.6rem/1 Teacher, cursive; animation: drop .35s var(--out); }
+#comment, #remark { font: 400 2.2rem/var(--line) Teacher, cursive; color: var(--red); }
+#comment { animation: write .6s .45s cubic-bezier(.4, 0, .6, 1) backwards; }
+@keyframes write { from { clip-path: inset(-.5rem 100% -.5rem 0); } to { clip-path: inset(-.5rem -.5rem -.5rem 0); } }
 #next { margin-top: var(--line); }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes drop { from { scale: 1.6; filter: blur(4px); } }
 
-/* country erasers: one for every answer that scores */
-.erasers { display: flex; flex-wrap: wrap; gap: .6rem; min-height: 2.4rem; margin-top: calc(var(--line) * 1.5); }
-.erasers i { width: 3.4rem; height: 2.3rem; border: .22rem solid #fff; border-radius: .25rem; background: var(--flag) center / 100% 100% #fff; box-shadow: 0 0 0 1px #0002, 0 .22rem 0 #d9d5cc, 0 .4rem .5rem #0004; animation: flip .6s .35s var(--out) backwards; }
-.erasers i:nth-child(7n+1) { --flag: radial-gradient(circle, #bc002d 0 .5rem, #fff .53rem); }
-.erasers i:nth-child(7n+2) { --flag: linear-gradient(90deg, #0055a4 33.3%, #fff 0 66.6%, #ef4135 0); rotate: -4deg; }
-.erasers i:nth-child(7n+3) { --flag: linear-gradient(#a51931 16.6%, #f4f5f8 0 33.3%, #2d2a4a 0 66.6%, #f4f5f8 0 83.3%, #a51931 0); rotate: 3deg; }
-.erasers i:nth-child(7n+4) { --flag: linear-gradient(#000 33.3%, #d00 0 66.6%, #ffce00 0); }
-.erasers i:nth-child(7n+5) { --flag: linear-gradient(90deg, #0000 28%, #fecc02 0 42%, #0000 0), linear-gradient(#006aa7 40%, #fecc02 0 60%, #006aa7 0); rotate: -2deg; }
-.erasers i:nth-child(7n+6) { --flag: linear-gradient(#ce1126 50%, #fff 0); rotate: 5deg; }
-.erasers i:nth-child(7n) { --flag: linear-gradient(90deg, #009246 33.3%, #fff 0 66.6%, #ce2b37 0); }
+/* kuti-kuti: flat see-through plastic pieces, one for every answer that scores, each fancier than the last */
+#sprites { position: absolute; } /* not display: none, which would lose the gold gradient */
+.kuti { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 3.1rem; margin-top: calc(var(--line) * 1.5); }
+.kuti svg { width: 3.1rem; height: 3.1rem; }
+#award { display: flex; align-items: center; }
+#mark { flex: none; }
+#prize { width: 5rem; min-width: 0; }
+#prize svg { display: block; width: 100%; height: 5rem; }
+.kuti svg, #prize svg { overflow: visible; filter: drop-shadow(0 .15rem .1rem #0004); animation: flip .6s .35s var(--out) backwards; }
+#paper .kuti svg { animation-delay: .8s; } /* shown first, then it joins the collection */
+.kuti svg { cursor: pointer; }
+.kuti svg:nth-child(even) { rotate: 6deg; }
+.kuti svg:nth-child(odd) { rotate: -5deg; }
+#remarks .kuti { margin-top: 1.75rem; }
+#remarks .kuti svg { width: 3.6rem; height: 3.6rem; }
+#credit { margin-top: 1.5rem; font-size: .9rem; }
+#credit a { display: inline-block; padding: .6rem 0; color: var(--pen); }
+.glint { animation: glint 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.glint.late { animation-delay: -1.2s; }
+@keyframes glint { 50% { scale: .2; opacity: .2; } }
 @keyframes flip { from { transform: translateY(-3rem) rotateX(540deg); } }
 
 /* inside the report book */
@@ -104,36 +157,124 @@ s { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 #report section { padding: 2rem 1.25rem; min-width: 0; }
 #report h2 { font: 800 1.15rem/1.2 Archivo, Arial, sans-serif; font-stretch: 125%; color: var(--black); }
 #posting { border-bottom: 1px solid #b9ab92; }
-#place { margin: 1rem 0 1.5rem; font: 900 clamp(3.4rem, 17vw, 9.5rem)/.86 Archivo, Arial, sans-serif; font-stretch: 100%; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance; color: var(--stamp); animation: stamp .45s .25s var(--out) backwards; }
-@keyframes stamp { from { scale: 1.35; filter: blur(8px); opacity: .2; } }
+/* a rubber stamp: patchy ink */
+#place { margin: 1.5rem 0 1.75rem; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 0 0 0 6.600'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); width: min-content; padding: .14em .16em .1em; border: .055em solid; border-radius: .1em; rotate: -2deg; font: 900 clamp(2.9rem, 14.5vw, 6.5rem)/.86 Archivo, Arial, sans-serif; font-stretch: 100%; letter-spacing: -.035em; text-transform: uppercase; text-wrap: balance; color: var(--stamp); }
+/* only when a paper has just been finished: cross out the other places, circle yours, then the stamp lands */
+.fresh #posting { overflow: clip; }
+.fresh #place { transform-origin: 0 50%; animation: stamp .4s 1.55s cubic-bezier(.5, 0, .2, 1) backwards; }
+.fresh #stops s { animation: strike .22s calc(.45s + var(--n) * .13s) var(--out) backwards; }
+.fresh #stops b::after { animation: write .4s 1.15s cubic-bezier(.4, 0, .6, 1) backwards; }
+/* the teacher's pen writes the marks, then the note: the ink appears exactly as far as the nib has gone */
+.fresh #ink { animation: ink 1.8s 2s linear backwards; }
+.fresh #pen { animation: across 1.8s 2s linear, scribble .15s 2s ease-in-out 12 alternate; }
+.fresh #figures div + div dd, .fresh #position { animation: write .5s 3.9s var(--out) backwards; }
+.fresh #whisker, .fresh #box, .fresh #middle { animation: write .6s 4.1s var(--out) backwards; }
+.fresh #me, .fresh #meLabel { animation: land .4s 4.6s var(--out) backwards; }
+@keyframes ink { from { clip-path: inset(-1rem 100% -1rem 0); } to { clip-path: inset(-1rem 0 -1rem 0); } }
+@keyframes across { from { left: 0; opacity: 1; } to { left: 100%; opacity: 1; } }
+@keyframes scribble { from { translate: 0 -2.6rem; } to { translate: 0 -.2rem; } }
+@keyframes stamp { from { scale: 1.4; filter: blur(6px); opacity: 0; } }
+@keyframes land { from { transform: translateY(-2rem); opacity: 0; } }
 #stops { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; list-style: none; }
-#stops s { text-decoration-color: var(--red); }
-#stops b { display: inline-block; margin: -.2rem -.3rem; padding: .2rem .7rem; border: 2px solid var(--red); border-radius: 48% 52% 55% 45% / 60% 45% 55% 40%; color: var(--black); }
-#share { margin-top: 1.75rem; width: 100%; max-width: 22rem; }
+#stops s, .struck { --ink: var(--red); }
+#stops b { position: relative; display: inline-block; margin: -.2rem -.3rem; padding: calc(.2rem + 2px) calc(.7rem + 2px); color: var(--black); }
+#stops b::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--red); border-radius: 48% 52% 55% 45% / 60% 45% 55% 40%; }
+/* the two results that matter, in the teacher's red pen */
+#figures { display: grid; grid-template-columns: 4fr 3fr; gap: 1rem; max-width: 32rem; margin: 1.5rem 0 0; }
+#figures dt { font-weight: 700; color: var(--black); }
+#figures dd { margin: 0; font-size: .95rem; }
+#figures b { display: block; margin-top: .5rem; font: 400 clamp(2.8rem, 15vw, 4.25rem)/.75 Teacher, cursive; color: var(--red); }
+#penned { position: relative; width: fit-content; }
+#ink { display: flex; align-items: center; gap: .6rem; }
+#note { width: min-content; rotate: -6deg; font: 400 clamp(1.3rem, 6.7vw, 1.9rem)/.8 Teacher, cursive; color: var(--red); }
+#pen { position: absolute; left: 0; bottom: 0; width: 3.75rem; height: 3.75rem; opacity: 0; pointer-events: none; } /* seen only while it writes */
+/* box and whisker of the class's marks: you are the red marker */
+#posting .field { margin-top: 1.75rem; }
+#graph { margin-top: 1rem; }
+#plot { position: relative; height: 6.5rem; border-bottom: 1.5px solid var(--print); background: repeating-linear-gradient(90deg, #b9ab9288 0 1px, #0000 1px 20%); }
+#plot > * { position: absolute; }
+/* the line from lowest to highest, with a cap at each end */
+#whisker { top: 3.1rem; height: 1.5rem; border: solid var(--graphite); border-width: 0 2px; background: linear-gradient(var(--graphite) 0 0) 50% / 100% 2px no-repeat; }
+#box { top: 2.6rem; height: 2.5rem; border: 2px solid var(--graphite); border-radius: 2px; background: #d9cfb8; }
+#middle { top: 2.6rem; width: 3px; height: 2.5rem; translate: -50%; background: var(--graphite); }
+#me { top: 1.6rem; width: 3px; bottom: 0; translate: -50%; background: var(--red); }
+#me::after { content: ""; position: absolute; left: 50%; top: 2.25rem; translate: -50% -50%; width: .9rem; height: .9rem; border: 2px solid var(--page); border-radius: 50%; background: var(--red); box-sizing: content-box; }
+#meLabel { top: .25rem; line-height: 1.2; white-space: nowrap; color: var(--black); }
+#scale { display: flex; justify-content: space-between; margin-top: .35rem; font-size: .8rem; font-variant-numeric: tabular-nums; }
+#scale span { width: 0; display: flex; justify-content: center; }
+#scale span:first-child { justify-content: flex-start; }
+#scale span:last-child { justify-content: flex-end; }
+#summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin: 1rem 0 0; font-size: .8rem; line-height: 1.2; }
+#summary div { display: flex; flex-direction: column; justify-content: space-between; }
+#summary dd { margin: .2rem 0 0; font-size: 1.05rem; font-weight: 700; color: var(--black); }
+#share { margin-top: 1.5rem; width: 100%; }
 #shareStatus { overflow-wrap: anywhere; }
+#shared { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+#shared button { flex: 1; padding: 0 .5rem; white-space: nowrap; }
+#picture { display: block; width: 100%; height: auto; box-shadow: 0 .15rem .5rem #0004; }
+#again { margin-top: 1rem; font-weight: 700; }
 .field { display: flex; align-items: flex-end; gap: .75rem; margin-top: 1rem; }
 .field b { flex: 1; min-width: 0; min-height: 2rem; border-bottom: 1px solid var(--print); font-size: 2rem; line-height: 1; overflow-wrap: anywhere; }
-.field .purple { color: var(--stamp); }
+.field .purple { font-family: Teacher, cursive; color: var(--stamp); }
 table { width: 100%; margin-top: 1.75rem; border-collapse: collapse; border-block: 3px double var(--print); font-variant-numeric: tabular-nums; }
 th, td { padding: .5rem; border: 1px solid #b9ab92; text-align: center; }
 tr > :first-child { border-left: 0; text-align: left; }
 tr > :last-child { border-right: 0; }
 thead th { font-size: .85rem; vertical-align: bottom; }
 td span { display: block; font-size: 1.75rem; line-height: 1; overflow-wrap: anywhere; }
-td:last-child { width: 5.5rem; font: 400 2rem/1 "Reenie Beanie", cursive; color: var(--red); }
+td:last-child { width: 5.5rem; font: 400 2rem/1 Teacher, cursive; color: var(--red); }
+.best { margin-top: .6rem; }
+.best b { color: var(--red); }
+.wrong { display: flex; align-items: center; margin-top: .25rem; }
+.wrong s { --ink: var(--red); font: 400 1.6rem/1 Student, cursive; color: var(--pen); overflow-wrap: anywhere; min-width: 0; }
+/* small to look at, still big enough to tap */
+.wrong button { flex: none; width: 2.75rem; min-height: 2.75rem; padding: 0; display: grid; place-items: center; background: none; color: var(--print); }
+.wrong button:hover, .wrong button.sent { background: none; color: var(--red); }
+.wrong button:disabled { cursor: default; }
+.wrong button.sent { opacity: 1; }
+.wrong svg { width: 1.15rem; height: 1.15rem; fill: none; }
+.wrong .sent svg { fill: currentColor; }
+/* answer sheet: folds out under each question */
+#results tr:has(+ .key) > td { border-bottom: 0; }
+#results .key td { -webkit-text-stroke: 0; width: auto; padding: 0 .5rem; border-top: 0; font: inherit; color: inherit; }
+.key summary { padding: .75rem 0; font-size: .9rem; color: var(--pen); cursor: pointer; }
+.key dl { display: grid; grid-template-columns: 2.75rem 1fr; gap: .75rem .5rem; margin: 0; padding: .25rem 0 1.25rem; }
+.key dt { font: 400 2rem/1.4rem Teacher, cursive; color: var(--red); }
+.key dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.key b { color: var(--pen); }
+#sheetStatus { margin-top: .75rem; }
 #remark { margin-top: 1rem; padding-bottom: 1px; background: repeating-linear-gradient(#0000 0 calc(var(--line) - 1px), #b9ab92 0 var(--line)); }
 #verdict { margin-top: 1.75rem; font-weight: 700; color: var(--black); }
-.struck { text-decoration: line-through 2px var(--red); }
+
+/* wide screens: everything lies on the school desk */
+@media (min-width: 45rem) {
+  body { background: var(--wood) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025 .09' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46 0 0 0 0 .22 0 0 0 0 .08 1.800 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='1200' height='600' filter='url(%23w)'/%3E%3C/svg%3E") fixed; }
+  #cover { margin: auto; width: 31rem; height: min(47rem, 100vh - 3rem); border-radius: .2rem .6rem .6rem .2rem; box-shadow: 1px 1px 0 1px #e9dfc8, 3px 3px 0 1px #b8a98a, 4px 4px 0 1px #f1ead9, 0 1.5rem 2.5rem #0006; }
+  #paper, .turning { width: min(56rem, 100% - 4rem); margin: 2rem auto; box-shadow: 0 .1rem .2rem #0003, 0 1rem 2rem #0004; }
+  #paper { min-height: calc(100vh - 4rem); }
+  #report { width: min(76rem, 100% - 4rem); margin: 2rem auto; min-height: 0; border: .7rem solid var(--cloth); border-radius: .5rem; box-shadow: 0 1.2rem 2.5rem #0006; }
+}
+/* room beside the paper: a 2B pencil */
+@media (min-width: 80rem) {
+  body::after { content: ""; position: fixed; z-index: -1; right: max(2.5rem, 50vw - 39rem); top: 16vh; width: 1.5rem; height: 27rem; rotate: 7deg; filter: drop-shadow(.4rem .5rem .3rem #0006); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 432'%3E%3Cpath d='M2 62L12 6L22 62Z' fill='%23e8c48e'/%3E%3Cpath d='M9.200 22L12 4L14.800 22Z' fill='%23333'/%3E%3Cpath d='M2 60Q5 52 8 60Q12 50 16 60Q19 52 22 60V424H2Z' fill='%23c22a25'/%3E%3Cpath d='M8 58Q12 50 16 58V424H8Z' fill='%23211a19'/%3E%3Cpath d='M9 60V424' stroke='%23fff' stroke-opacity='.25'/%3E%3Cpath d='M2 412H22V428Q12 432 2 428Z' fill='%23f3ead6'/%3E%3Ctext transform='translate(15.500 396) rotate(-90)' font-family='Arial' font-weight='700' font-size='10' fill='%23f0d9a0'%3E2B%3C/text%3E%3C/svg%3E") no-repeat; }
+}
 
 @media (min-width: 60rem) {
-  :root { --edge: 9rem; }
-  #paper { padding-left: calc(var(--edge) + 3rem); }
-  #paper::before { left: 3rem; }
+  :root { --edge: 5rem; }
+  #paper { padding-left: 3rem; }
+  #foot { left: 3rem; }
   #report { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
   #report section { padding: 3rem max(3rem, 5vw); }
-  #posting { grid-column: 1 / -1; }
+  #posting { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; align-content: start; }
+  #posting > * { grid-column: 1; }
+  #standing { grid-area: 1 / 2 / 6; }
+  #standing .field { margin-top: 0; }
   /* the fold between the two pages */
   #marks { box-shadow: inset -2.5rem 0 2.5rem -2.5rem #0004; }
   #remarks { box-shadow: inset 2.5rem 0 2.5rem -2.5rem #0004; }
 }
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; }
+  /* nothing moves; new results fade in */
+  #marked, #posting { animation: fade .25s !important; }
+}
+@keyframes fade { from { opacity: 0; } }

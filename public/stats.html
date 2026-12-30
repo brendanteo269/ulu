@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulu stats</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stats.css">
+<script src="stats.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Ulu stats</h1>
+  <p id="status" role="status">Loading...</p>
+  <div id="all" hidden>
+    <h2>Overall</h2>
+    <p class="note" id="since"></p>
+    <ol id="funnel"></ol>
+    <p id="took"></p>
+
+    <h2 id="title"></h2>
+    <dl id="tiles">
+      <div><dt>Visits</dt><dd id="visits"></dd></div>
+      <div><dt>Starts</dt><dd id="starts"></dd></div>
+      <div><dt>Finishes</dt><dd id="finishes"></dd></div>
+      <div><dt>Finish rate</dt><dd id="rate"></dd></div>
+    </dl>
+    <p id="uncounted" class="note">Visits, starts and finishes were not counted on this day.</p>
+
+    <h2>Plays per day</h2>
+    <p class="note">At least this many. Tap a day to open it.</p>
+    <div id="days" class="columns"></div>
+
+    <h2>Wrong guesses by question</h2>
+    <ol id="questions"></ol>
+
+    <h2>Most common wrong guesses</h2>
+    <p class="note">Any that should count? Spaces and punctuation are removed.</p>
+    <table id="wrong"></table>
+
+    <h2>Busiest hours</h2>
+    <p class="note" id="peak"></p>
+    <div id="hours" class="columns" role="img"></div>
+    <div id="clock" aria-hidden="true"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span></div>
+  </div>
+</main>
+</body>
+</html>

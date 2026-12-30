@@ -8,3 +8,7 @@ node_modules/
 private/
 .dev.vars
 .wrangler/
+# copied from public/ by `npm run pages`
+pages/dist/*
+!pages/dist/_worker.js
+!pages/dist/_routes.json
