@@ -78,6 +78,22 @@ export async function handle(request, db, defer = (p) => p) {
     }));
   }
 
+  // Every finished total for a paper, the player's own included: [[total, players], ...]. A POST adds theirs first.
+  // ponytail: the total is taken on trust, so someone could send made-up ones. Checking it needs a record of each player.
+  if (url.pathname === "/api/class" && (request.method === "GET" || request.method === "POST")) {
+    const adding = request.method === "POST";
+    if (adding && (!request.headers.get("Content-Type")?.startsWith("application/json") || (request.headers.get("Origin") ?? url.origin) !== url.origin))
+      return json({ error: "bad request" }, 400);
+    const { day, total } = (adding ? await readJson(request, 1000) : { day: url.searchParams.get("day") }) ?? {};
+    if (!playable(day)) return json({ error: "bad request" }, 400);
+    if (adding) {
+      const puzzle = await db.puzzle(day);
+      if (puzzle?.day !== day || !Number.isInteger(total) || total < 0 || total > puzzle.questions.length * 100) return json({ error: "bad request" }, 400);
+      await db.addTotal(day, total);
+    }
+    return json(await db.totals(day));
+  }
+
   // A guess, a player's claim after the paper that a rejected guess should have counted, or a daily tally for the owner.
   const claim = url.pathname === "/api/dispute", tally = url.pathname === "/api/count";
   if ((claim || tally || url.pathname === "/api/answer") && request.method === "POST") {

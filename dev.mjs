@@ -8,11 +8,14 @@ import { choose } from "./worker/daily.mjs";
 const { questions, answers } = load();
 const picked = choose(questions.filter((q) => answers.get(q.id).size), 5).map((id) => questions.find((q) => q.id === id)); // new paper every restart
 const PORT = process.env.PORT || 8417;
+const totals = new Map([40, 55, 90, 90, 120, 145, 160, 185, 210, 240, 275, 330].map((total, n) => [total, 1 + (n % 3)])); // made-up classmates
 const db = {
   puzzle: async () => ({ day: today(), questions: picked.map((q) => ({ id: q.id, text: q.question, answers: answers.get(q.id) })) }),
   record: async (result) => console.log("result", result),
   dispute: async (claim) => console.log("dispute", claim),
   count: async (day, event) => console.log("count", day, event),
+  addTotal: async (day, total) => totals.set(total, (totals.get(total) ?? 0) + 1),
+  totals: async () => [...totals].sort(([a], [b]) => a - b),
   time: async (day, seconds) => console.log("time", day, seconds),
 };
 // made-up numbers for http://127.0.0.1:8417/stats, which needs no Telegram here

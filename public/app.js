@@ -38,8 +38,9 @@ const COMMENTS = [[85, "Wah, so ulu!"], [50, "Good. Not many know this."], [25, 
 const NOTES = [[70, "Excellent! :)"], [40, "Good work!"], [25, "Can improve"], [0, "See me!"]]; // beside the total, by percentage
 const pick = (table, n) => table.find(([need]) => n >= need)[1];
 
-// An imagined class of 40, built from how likely each score is. Not other players' results.
-const CLASS = 40;
+// The class is everyone who has finished this paper. Until ENOUGH others have, or if they cannot be loaded, it is an
+// imagined class of 40, built from how likely each score is, and the page says so.
+const CLASS = 40, ENOUGH = 10;
 const sum = (list) => list.reduce((a, b) => a + b, 0);
 // spread[t]: chance of a total of t, adding up to 1
 function spreadOf(papers) {
@@ -61,6 +62,17 @@ function classmates(spread) {
     while (below + spread[t] < (n + 0.5) / (CLASS - 1)) below += spread[t++];
     return t;
   });
+}
+// The other players' totals, from [[total, players], ...] which includes yours.
+function othersIn(totals, mine) {
+  const all = totals.flatMap(([total, n]) => Array(n).fill(total)), me = all.indexOf(mine);
+  if (me >= 0) all.splice(me, 1);
+  return all;
+}
+// Where a total stands among real players: place (a tie shares the better one) and the share you are ahead of, as above.
+function standing(total, others) {
+  const count = (test) => others.filter(test).length;
+  return { place: 1 + count((t) => t > total), ahead: (count((t) => t < total) + count((t) => t === total) / 2) / others.length };
 }
 // Lowest, lower quartile, median, upper quartile, highest.
 function fiveNumbers(totals) {
@@ -96,6 +108,18 @@ function count(event, seconds) {
   try { localStorage.setItem("ulu-count", told); } catch { /* as above */ }
   fetch("/api/count", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event, seconds }), keepalive: true }).catch(() => {});
 }
+
+// Everyone's totals for this paper. The first call adds this player's, once per paper.
+let classTotals;
+const loadClass = () => classTotals ??= (async () => {
+  try {
+    if (attempt.sent) return await api(`/api/class?day=${puzzle.day}`);
+    const totals = await api("/api/class", { day: puzzle.day, total: sum(scores) });
+    attempt.sent = true;
+    save();
+    return totals;
+  } catch { return []; }
+})();
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 // Leaves a copy of the finished page on top, which turns over to show what is underneath.
@@ -267,6 +291,7 @@ function score(name, points) {
   $("marked").classList.toggle("wah", points >= 85);
   $("comment").textContent = pick(COMMENTS, points);
   $("next").textContent = i < puzzle.questions.length ? "Next question" : "Collect report book";
+  if (i === puzzle.questions.length) loadClass(); // ready by the time the report opens
   $("marked").hidden = false;
   $("next").focus({ preventScroll: true });
 }
@@ -468,7 +493,7 @@ function drawClass(total, max, others) {
   }));
 }
 
-function finish() {
+async function finish() {
   showWrong();
   showSheet();
   if (!attempt.done) count("finish", Math.round((Date.now() - attempt.began) / 1000)); // no start time gives NaN, which is sent as null
@@ -490,13 +515,6 @@ function finish() {
   $("place").textContent = place;
   $("max").textContent = $("outOf").textContent = max;
   $("total").textContent = $("score").textContent = total;
-  const spread = spreadOf(puzzle.odds), ahead = aheadOf(total, spread);
-  const position = 1 + Math.round((CLASS - 1) * (1 - ahead));
-  $("position").textContent = `${ordinal(position)} out of ${CLASS}`;
-  const percentile = Math.min(99, Math.max(1, Math.round(ahead * 100)));
-  $("percentile").textContent = ordinal(percentile);
-  $("ahead").textContent = `ahead of ${percentile}% of the class`;
-  drawClass(total, max, classmates(spread));
   $("percent").textContent = `${Math.round(part * 100)}%`;
   $("grade").textContent = pick(GRADES, part * 100);
   $("note").textContent = pick(NOTES, part * 100);
@@ -506,6 +524,22 @@ function finish() {
   $("report").hidden = false;
   scrollTo(0, 0);
   $("share").focus({ preventScroll: true });
+
+  // the rest waits for the class, but not for long
+  let others = othersIn(await Promise.race([loadClass(), new Promise((done) => setTimeout(done, 4000, []))]), total), rank;
+  const real = others.length >= ENOUGH;
+  if (real) rank = standing(total, others);
+  else {
+    const spread = spreadOf(puzzle.odds), ahead = aheadOf(total, spread);
+    others = classmates(spread);
+    rank = { place: 1 + Math.round((CLASS - 1) * (1 - ahead)), ahead };
+  }
+  $("position").textContent = `${ordinal(rank.place)} out of ${others.length + 1}`;
+  const percentile = Math.min(99, Math.max(1, Math.round(rank.ahead * 100)));
+  $("percentile").textContent = ordinal(percentile);
+  $("ahead").textContent = `ahead of ${percentile}% of the class`;
+  $("compared").textContent = real ? `Compared with ${others.length} other players so far.` : "Estimated class. Real players show here once enough have finished.";
+  drawClass(total, max, others);
 
   const squares = scores.map((p) => (p >= 85 ? "🟥" : p >= 30 ? "🟨" : p ? "⬜" : "⬛")).join("");
   const text = `Ulu ${total}/${max}. Posted to ${place} ${squares}`;

@@ -36,6 +36,10 @@ create table if not exists counts (
 create table if not exists times (
   day date not null, seconds int not null check (seconds between 5 and 1800), n int not null default 1, primary key (day, seconds));
 
+-- How many players ended each paper with each total, for the report's position in class. Nothing about who.
+create table if not exists totals (
+  day date not null, total int not null check (total between 0 and 700), n int not null default 1, primary key (day, total));
+
 -- The Worker's login: runs the game, drafts papers and saves the owner's Telegram edits.
 -- It reads results only for the owner's stats page.
 -- Its password is set by tools/set-db-secret.mjs, never stored here.
@@ -45,7 +49,7 @@ end $$;
 grant usage on schema public to ulu_worker;
 grant select on questions, answers, puzzles to ulu_worker;
 grant select, insert on results to ulu_worker;
-grant select, insert, update (n) on counts, times to ulu_worker;
+grant select, insert, update (n) on counts, times, totals to ulu_worker;
 grant select, insert, update (votes, open) on disputes to ulu_worker;
 grant update (text, checked) on questions to ulu_worker;
 grant insert, update (points), delete on answers to ulu_worker;

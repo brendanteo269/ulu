@@ -62,6 +62,11 @@ export function makeDb(sql, store) {
       insert into times (day, seconds) values (${day}::date, ${seconds}::int) on conflict (day, seconds) do update set n = times.n + 1`
       .catch((err) => console.error("time not saved", err.message)),
 
+    // Errors are not swallowed: the page then shows the estimate and sends its total again next time.
+    addTotal: (day, total) => sql`
+      insert into totals (day, total) values (${day}::date, ${total}::int) on conflict (day, total) do update set n = totals.n + 1`,
+    totals: async (day) => (await sql`select total, n from totals where day = ${day}::date order by total`).map(({ total, n }) => [total, n]),
+
     // one row per guess, however many players claim it. Stops at about 20 MB, like results above.
     dispute: ({ questionId, key, said }) => sql`
       insert into disputes (question_id, key, said)

@@ -94,6 +94,19 @@ test("answer sheet lists each answer once by points, and never a future paper", 
   for (const day of ["2999-01-01", today(Date.now() + 864e5), "", "x"]) assert.strictEqual((await sheet(day)).status, 400, day);
 });
 
+test("the class is every finished total, and only possible ones are added", async () => {
+  const kept = new Map([[120, 2]]);
+  const desk = { ...db, addTotal: async (day, total) => kept.set(total, (kept.get(total) ?? 0) + 1), totals: async () => [...kept] };
+  const send = (body, headers = {}) => handle(new Request("https://ulu.test/api/class", { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) }), desk);
+  assert.deepStrictEqual(await (await send({ day: today(), total: 85 })).json(), [[120, 2], [85, 1]]);
+  assert.deepStrictEqual(await (await handle(new Request(`https://ulu.test/api/class?day=${today()}`), desk)).json(), [[120, 2], [85, 1]]);
+  for (const body of [null, {}, { day: today() }, { day: today(), total: 101 }, { day: today(), total: -1 }, { day: today(), total: 1.5 }, { day: "2999-01-01", total: 5 }])
+    assert.strictEqual((await send(body)).status, 400, JSON.stringify(body));
+  assert.strictEqual((await send({ day: today(), total: 85 }, { Origin: "https://evil.test" })).status, 400);
+  assert.strictEqual((await handle(new Request("https://ulu.test/api/class?day=2999-01-01"), desk)).status, 400);
+  assert.deepStrictEqual([...kept], [[120, 2], [85, 1]]);
+});
+
 test("rejects bad, oversized, future and cross-site requests", async () => {
   for (const body of [null, {}, { day: today(), n: 9, answer: "x" }, { day: today(), n: "0", answer: "x" },
     { day: "2999-01-01", n: 0, answer: "x" }, { day: today(), n: 0, answer: "x".repeat(61) }])
@@ -116,13 +129,17 @@ test("likelier answers weigh more, and extra spellings change nothing", () => {
 
 test("class position matches a hand-worked case and rises with the score", () => {
   const js = readFileSync("public/app.js", "utf8");
-  const { spreadOf, aheadOf, classmates, fiveNumbers, ordinal } = new Function(`${js.slice(js.indexOf("const CLASS"), js.indexOf("async function api"))}; return { spreadOf, aheadOf, classmates, fiveNumbers, ordinal };`)();
+  const { spreadOf, aheadOf, classmates, fiveNumbers, ordinal, othersIn, standing } = new Function(`${js.slice(js.indexOf("const CLASS"), js.indexOf("async function api"))}; return { spreadOf, aheadOf, classmates, fiveNumbers, ordinal, othersIn, standing };`)();
   const coin = [[0, 0.5], [10, 0.5]]; // two of these: 0, 10, 20 with chances 1/4, 1/2, 1/4
   const spread = spreadOf([coin, coin]);
   assert.deepStrictEqual([0, 10, 20, 200].map((t) => aheadOf(t, spread)), [0.125, 0.5, 0.875, 1]);
   assert.deepStrictEqual(fiveNumbers([100, 10, 40, 20]), [10, 17.5, 30, 55, 100]);
   const others = classmates(spread); // the 39 behind the graph
   assert.deepStrictEqual([0, 10, 20].map((t) => others.filter((o) => o === t).length), [10, 19, 10]);
+  // real players: your own total is taken out once, ties share a place and count half
+  assert.deepStrictEqual(othersIn([[10, 1], [50, 2], [90, 1]], 50), [10, 50, 90]);
+  assert.deepStrictEqual(standing(50, [10, 50, 90, 100]), { place: 3, ahead: 0.375 });
+  assert.deepStrictEqual([standing(0, [10, 20]), standing(30, [10, 20])], [{ place: 3, ahead: 0 }, { place: 1, ahead: 1 }]);
   assert.deepStrictEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 40].map(ordinal), ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "40th"]);
 });
 

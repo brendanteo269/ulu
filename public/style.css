@@ -208,6 +208,7 @@ s, .struck { text-decoration: none; background: linear-gradient(var(--ink, curre
 #summary div { display: flex; flex-direction: column; justify-content: space-between; }
 #summary dd { margin: .2rem 0 0; font-size: 1.05rem; font-weight: 700; color: var(--black); }
 #share { margin-top: 1.5rem; width: 100%; }
+#compared { margin: .8rem 0 0; font-size: .85rem; }
 #shareStatus { overflow-wrap: anywhere; }
 #shared { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 #shared button { flex: 1; padding: 0 .5rem; white-space: nowrap; }

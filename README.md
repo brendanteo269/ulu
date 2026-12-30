@@ -83,9 +83,11 @@ answers as they can in 20 seconds. How many of them say this one?
 
 ## Position in class
 
-An estimate; the page does not say so. No player data is used: an answer's chance of being written is taken as 1 / its points,
-plus a flat 20% chance of scoring nothing. `odds()` in `worker/api.mjs` turns that into chances per question and the page
-adds the questions up. The percentile and the box and whisker graph (you and 39 imagined classmates) come from the same estimate. The page receives only points and chances, never answers.
+Real: the position, percentile and box and whisker graph compare a player with everyone who has finished the same paper so far
+(`totals` table, `/api/class`). They change as more people finish.
+
+Until 10 others have finished, or if the totals cannot be loaded, the page shows an estimate and says so: an imagined class of 40, where
+an answer's chance of being written is taken as 1 / its points, plus a flat 20% chance of scoring nothing (`odds()` in `worker/api.mjs`).
 
 ## Shared picture
 
@@ -102,7 +104,7 @@ never questions or answers. Computers copy it instead. A browser that cannot do 
 ## What is stored
 
 Anonymous results only: date, question, the guess (lower-cased, punctuation removed) and points.
-Daily totals of how many phones opened, started and finished the game, and how long plays took, with nothing about who.
+Daily totals of how many phones opened, started and finished the game, how long plays took, and how many players ended with each total, with nothing about who.
 Disputed guesses are kept as typed, with a count and no link to who sent them.
 No account, address or cookie. Today's attempt is also kept on the player's own phone (`localStorage`), which is how one try a day works,
 and so is a note of what was counted today.
@@ -110,6 +112,7 @@ and so is a note of what was counted today.
 ## Known limits
 
 - Point values are estimates, not from real player data.
+- Totals are sent by each phone and taken on trust, so someone determined could send false ones and shift the class.
 - Clearing site data or using a private tab gives another try, and the answer sheet (`/api/sheet`) can be opened by anyone who knows the address, though never for a future day.
 - The free Neon plan allows about 400 active hours a month. Every guess wakes the database for 5 minutes, so round-the-clock play would use it up.
 - A script can probe answers; the rate limit only slows it.
