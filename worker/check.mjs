@@ -46,16 +46,17 @@ export async function onCheck(request, { db, call, secret }, now = Date.now()) {
     const paper = await draft(db, today(now + 864e5));
     if (!paper) return json({ error: "no paper could be drafted" }, 409);
     const stale = today(now - FRESH_DAYS * 864e5);
-    const questions = [];
+    const questions = [], missed = new Map();
+    for (const { id, key, times } of await db.missed(paper.questions.map((q) => q.id))) missed.set(id, [...(missed.get(id) ?? []), [key, times]]);
     for (const [i, q] of paper.questions.entries()) {
-      if (paper.approved || q.note || (q.checked && q.checked > stale)) continue;
+      if (paper.approved || q.note || (q.checked && q.checked > stale && !missed.has(q.id))) continue; // new misses are worth another look
       const byName = new Map();
       for (const [key, { name, points }] of await db.list(q.id)) {
         const a = byName.get(name) ?? { name, points, spellings: [] };
         if (key !== norm(name)) a.spellings.push(key);
         byName.set(name, a);
       }
-      questions.push({ n: i + 1, question: q.text, category: q.category, answers: [...byName.values()] });
+      questions.push({ n: i + 1, question: q.text, category: q.category, answers: [...byName.values()], missed: missed.get(q.id) ?? [] });
     }
     return json({ day: paper.day, approved: paper.approved, to_check: questions });
   }

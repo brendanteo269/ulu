@@ -164,6 +164,15 @@ export function makeDb(sql, store) {
         select count(*)::int as saved from noted`;
       return saved > 0;
     },
+    // what players typed and did not score, since each question was last checked. Most common first, at most 60 a question.
+    missed: (ids) => sql`
+      select id, key, times from (
+        select q.id, r.key, count(*)::int as times, row_number() over (partition by q.id order by count(*) desc, r.key) as rank
+        from results r join questions q on q.id = r.question_id
+        where q.id = any(${`{${ids}}`}::int[]) and r.points = 0 and (q.checked is null or r.day >= q.checked)
+          and not exists (select 1 from answers a where a.question_id = q.id and a.key = r.key)
+        group by q.id, r.key) x
+      where rank <= 60 order by id, rank`,
     remove: (id, name) => sql`delete from answers where question_id = ${id} and name = ${name}`,
   };
 }

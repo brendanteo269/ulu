@@ -4,6 +4,7 @@ A daily Singapore guessing game, built in public. 5 questions, 20 seconds each, 
 Any correct answer scores. The more ulu (obscure) it is, the more points.
 A clear misspelling scores (up to 2 slips in a longer name, 3 in a very long one). A looser near miss gets "Did you mean ...?", which can still be confirmed after the clock stops, and a wrong guess can be retried until the clock runs out.
 Part of an answer counts when it is most of one answer and of no other ("aquarium" is S.E.A. Aquarium). A looser word gets "Be more specific" (`worker/match.mjs`).
+"Toy museum" is offered Mint Museum of Toys, because it says what kind of thing it is too.
 
 Play: https://ulugame.pages.dev
 
@@ -28,6 +29,16 @@ claimed, each with a number. Reply `d7 30` (accept as a new answer), `d7 = Laksa
 the next time that question is played; marks already given do not change.
 
 Edits are saved in the database, which is the source of truth after seeding. `private/master.json` does not get them.
+
+## Fair matching
+
+Krillion compares a guess with first names and hidden nicknames, so typing "James" turns into a rare answer (the "James method").
+Here a guess is compared with the whole answer. A lone first name or common word only gets "Be more specific", words from the question
+never count towards a match, a guess under 5 letters must be spelt right, and a typo of a hidden other name must be very close.
+Checked on 2026-12-30 with 1,308 first names on every question: 0.05% scored and 0.23% got a "Did you mean".
+
+Most rejected correct guesses were missing names, not typos, so the nightly check is also given what players typed that scored 0.
+It is asked about a question again whenever there are new ones.
 
 ## Stats
 
@@ -111,6 +122,7 @@ and so is a note of what was counted today.
 
 ## Known limits
 
+- A lone first name scores only if it is listed as another name ("stefanie", "jj"), so add those only when just one person fits.
 - Point values are estimates, not from real player data.
 - Totals are sent by each phone and taken on trust, so someone determined could send false ones and shift the class.
 - Clearing site data or using a private tab gives another try, and the answer sheet (`/api/sheet`) can be opened by anyone who knows the address, though never for a future day.

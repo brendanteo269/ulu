@@ -22,18 +22,31 @@ export function distance(a, b) {
   return prev[b.length];
 }
 
+// What is left of two names once the words both contain are taken out: only that part can show they are the same thing.
+const without = (x, y, shared) => {
+  for (const word of shared.map(fold)) if (word.length > 2 && x.includes(word) && y.includes(word)) [x, y] = [x.replace(word, ""), y.replace(word, "")];
+  return [x, y];
+};
+
+const compass = (key) => String(key.match(/north|south|east|west/g));
 // The closest answer's name, or null. Short words must be nearly right; longer ones get more slack.
-export function closest(key, answers) {
+// `said` is the typed words: Pulut Hitam and Pulut Tai Tai share one, so only "hitam" and "taitai" are compared.
+export function closest(key, answers, said = []) {
   const typed = fold(key);
   if (typed.length < 3) return null;
-  const slack = typed.length < 4 ? 0 : typed.length < 7 ? 1 : typed.length < 11 ? 2 : 3;
+  const slack = key.length < 5 ? 0 : typed.length < 7 ? 1 : typed.length < 11 ? 2 : 3;
   let best = null, bestScore = Infinity;
   for (const [candidate, { name }] of answers) {
     const other = fold(candidate);
     if (Math.abs(typed.length - other.length) > slack) continue; // cannot be close: skips the slow part
     const edits = distance(typed, other);
     if (edits > slack) continue;
-    const score = edits * 100 + distance(key, candidate); // tie-break on what was actually typed
+    const [x, y] = without(typed, other, said), left = Math.min(x.length, y.length), typos = distance(key, candidate);
+    if (edits > (left > 5 ? slack : 1) || typos > 3 || compass(key) !== compass(candidate)) continue;
+    // another name gets less slack than the name shown, or the offer looks random: "Sabrina" was close to "Spring", once ESG
+    if (candidate !== norm(name) && edits && (edits > 1 || left < 6 || key[0] !== candidate[0])) continue;
+    if (typed[0] !== other[0] && (edits > 1 || left < 5)) continue; // people rarely get the first letter wrong
+    const score = edits * 100 + typos; // tie-break on what was actually typed
     if (score < bestScore) [best, bestScore] = [name, score];
   }
   return best;
@@ -48,17 +61,18 @@ const telling = (key) => String(key.match(/north|south|east|west|upper|lower|pul
 // Words both names share do not count towards those letters: Wings of Life is not Wings of Time.
 // Failing that, one slip in 7 letters or two in 13, shared words included.
 // The first letter must agree: Soon Kueh is not Mee Hoon Kueh.
-// 2 for the stricter second rule, 1 for the first, 0 for neither.
-function sure(a, b, shared = []) {
+// Words from the question (`common`) never count: Kueh Tahu is not Kueh Tart.
+// 3 for the same sound, 2 for the stricter second rule, 1 for the first, 0 for none.
+function sure(a, b, shared = [], common = []) {
   const x = fold(a).replace(/s$/, ""), y = fold(b).replace(/s$/, ""), size = Math.min(x.length, y.length);
   if (size < 5 || x[0] !== y[0] || Math.abs(x.length - y.length) > 3 || telling(a) !== telling(b)) return 0;
   const edits = distance(x, y);
-  if (edits <= (size > 12 ? 2 : size > 6 ? 1 : 0)) return 2;
+  if (!edits) return 3;
+  if (a[0] !== b[0]) return 0; // b and p sound alike, but Boiling is not Prowling
+  const cut = size - Math.min(...without(x, y, common).map((s) => s.length)); // letters the question gave away
+  if (edits <= (size - cut > 12 ? 2 : size - cut > 5 && Math.min(a.length, b.length) - cut > 6 ? 1 : 0)) return 2;
   if (edits > 3) return 0;
-  let restX = x, restY = y;
-  for (const word of shared.map(fold)) if (word.length > 2 && restX.includes(word) && restY.includes(word))
-    [restX, restY] = [restX.replace(word, ""), restY.replace(word, "")];
-  const rest = Math.min(restX.length, restY.length);
+  const rest = Math.min(...without(x, y, [...shared, ...common]).map((s) => s.length));
   return edits <= (rest > 12 ? 3 : rest > 7 ? 2 : 0) ? 1 : 0;
 }
 
@@ -79,45 +93,55 @@ function cover(typed, name) {
 
 const MOST = 0.7; // share of an answer's letters that counts as most of it
 const COMPASS = /^(north|south|east|west)$/; // never ignored: Tampines East is not Tampines
+const PEOPLE = /singer|figure|pioneer|singaporean who/i; // questions answered with a person's name
 
 // What a guess means: scored (with name and points), suggest (with name), vague (say more) or unknown.
 // Words from the question add nothing, so "Luge Sentosa" is "Luge". Part of a name scores only if it is most of one
 // answer and of no other: "aquarium" is S.E.A. Aquarium. So does a sure misspelling of that much: "asian civilisation".
-// A clear part or a looser typo is offered back. A loose word such as
-// "island" only gets "be more specific", or players could fish for 100-point answers with common words.
+// A clear part or a looser typo is offered back. A loose word such as "island" or "black", or a lone first name such as
+// "James", only gets "be more specific", or players could fish for 100-point answers with common words.
 export function match(typed, question, answers) {
   const key = norm(typed), scored = ({ name, points }) => ({ status: "scored", name, points });
   if (!key) return { status: "unknown" };
   if (answers.has(key)) return scored(answers.get(key));
 
-  const filler = new Set(["singapore", "mrt", "lrt", "of", ...words(question).filter((w) => w.length > 3 && !COMPASS.test(w))].map(single));
+  const filler = new Set(["singapore", "mrt", "lrt", "grc", "jc", "nlb", "of", ...words(question).filter((w) => w.length > 3 && !COMPASS.test(w))].map(single));
   const trim = (list) => list.slice(list[0] === "the" ? 1 : 0).filter((w) => !filler.has(single(w)));
-  const said = trim(words(typed)), short = said.join("");
+  const all = words(typed), said = trim(all), short = said.join("");
   if (!short) return { status: "vague" };
   if (answers.has(short)) return scored(answers.get(short));
+  // typed without spaces: "bedokreservoir" is Bedok
+  const tail = said.length === 1 && [...filler].find((w) => w.length > 4 && short.endsWith(w) && answers.has(short.slice(0, -w.length)));
+  if (tail) return scored(answers.get(short.slice(0, -tail.length)));
 
   const exact = new Map(), near = new Map(); // answer's name -> its best matching part
-  const surely = [null, new Map(), new Map()], covered = new Map(); // by how sure: answer's name -> the answer; -> with the share of it typed
+  const surely = [null, new Map(), new Map(), new Map()], covered = new Map(); // by how sure: answer's name -> the answer; -> with the share of it typed
   const initials = said.length > 1 ? said.filter((w) => w.length === 1) : []; // Kopi C Gao is not Kopi Gao
   const guess = fold(short), slack = guess.length < 11 ? 1 : 2;
+  const common = [...filler].filter((w) => w.length > 2);
+  const lone = said.length === 1, person = lone && PEOPLE.test(question);
+  const kinds = all.filter((w) => w.length > 3 && w !== "singapore" && filler.has(single(w))); // "museum" in "toy museum"
   for (const [candidate, { name, points }] of answers) {
     // other spellings are stored without spaces, so they only match whole, with or without "Singapore"
     const parts = candidate === norm(name) ? trim(words(name)) : [candidate.replace(/^singapore|singapore$/g, "")];
     const total = parts.join("").length, own = words(name), shared = candidate === norm(name) ? own : [...own, ...said]; // another spelling has no spaces to split at
     const sayable = initials.every((w) => own.includes(w));
     const note = (how) => how && surely[how].set(name, { name, points });
-    if (sayable) note(Math.max(sure(key, candidate, shared), sure(short, candidate, shared)));
+    if (sayable) note(Math.max(sure(key, candidate, shared, common), sure(short, candidate, shared, common)));
     if (said.length > 1 && candidate === norm(name)) {
       const share = cover(said, parts);
       if (share) covered.set(name, { name, points, share });
     }
     for (let from = 0; from < parts.length; from++) for (let to = from + 1; to <= parts.length; to++) {
       const part = parts.slice(from, to).join(""), share = part.length / total;
-      const hit = { name, points, share, clear: share > MOST || (part.length > 3 && (from === 0 || to - from > 1)) };
-      if (share > MOST && sayable) note(sure(short, part, shared));
+      const most = share > (person ? 0.99 : MOST);
+      const anchored = kinds.some((w) => own.some((o) => single(o) === single(w))); // says what kind of thing it is too
+      const clear = most || (!person && !COMPASS.test(part) && part.length > 2 && (to - from > 1 || anchored || (from === 0 && part.length > 3 && share >= 0.5)));
+      const hit = { name, points, share, most, clear };
+      if (most && sayable) note(sure(short, part, shared, common));
       if (single(part) === single(short)) {
         if (!(exact.get(name)?.share >= share)) exact.set(name, hit);
-      } else if (short.length > 5 && Math.abs(part.length - short.length) <= 3) {
+      } else if (short.length > 5 && Math.abs(part.length - short.length) <= 3 && compass(part) === compass(short)) {
         const edits = distance(guess, fold(part));
         if (edits <= slack && !(near.get(name)?.edits <= edits)) near.set(name, { ...hit, edits });
       }
@@ -130,18 +154,18 @@ export function match(typed, question, answers) {
     // "lapis" is Kueh Lapis although Lapis Sagu has it too, but never the rarer of two readings
     if (whole.length === 1 && found.every((a) => a.points >= whole[0].points)) return scored(whole[0]);
     if (found.length > 1 || !found[0].clear) return { status: "vague" };
-    return found[0].share > MOST ? scored(found[0]) : { status: "suggest", name: found[0].name };
+    return found[0].most ? scored(found[0]) : { status: "suggest", name: found[0].name };
   }
-  const likely = surely[2].size ? surely[2] : surely[1]; // a closer spelling beats a looser one
+  const likely = surely.findLast((found) => found?.size) ?? surely[1]; // a closer spelling beats a looser one
   if (likely.size === 1) return scored([...likely.values()][0]);
   if (!likely.size && covered.size) {
-    const all = [...covered.values()], full = all.filter((a) => a.share === 1);
+    const hits = [...covered.values()], full = hits.filter((a) => a.share === 1);
     // as above: "siloso fort" is Fort Siloso, not the rarer Fort Siloso Skywalk
-    const hit = full.length === 1 && all.every((a) => a.points >= full[0].points) ? full[0] : all[0];
-    if (all.length > 1 && hit !== full[0]) return { status: "vague" };
+    const hit = full.length === 1 && hits.every((a) => a.points >= full[0].points) ? full[0] : hits[0];
+    if (hits.length > 1 && hit !== full[0]) return { status: "vague" };
     return hit.share > MOST ? scored(hit) : { status: "suggest", name: hit.name };
   }
-  const typo = closest(key, answers) ?? closest(short, answers);
+  const typo = closest(key, answers, said) ?? closest(short, answers, said);
   if (typo) return { status: "suggest", name: typo };
   const least = Math.min(...[...near.values()].map((a) => a.edits)), close = [...near.values()].filter((a) => a.edits === least);
   if (!close.length) return { status: "unknown" };
