@@ -12,3 +12,6 @@ private/
 pages/dist/*
 !pages/dist/_worker.js
 !pages/dist/_routes.json
+# copied by `npm run deploy` so the nightly check can rehearse with the live matcher
+public/match.mjs
+public/rehearse.mjs

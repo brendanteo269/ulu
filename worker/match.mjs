@@ -3,10 +3,20 @@
 export const norm = (s) => s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60);
 
 // Folds the usual ways of romanising the same sound: "tao gua bao" and "tau kwa pau" both become "taukuapau".
-const fold = (key) => key
+const plain = (key) => key
   .replace(/^pulau|(mrt|station|island)+$/g, "")
   .replace(/w/g, "u").replace(/b/g, "p").replace(/d/g, "t").replace(/g/g, "k").replace(/z/g, "s")
   .replace(/ku(ih|eh|ey|ay)/g, "kueh").replace(/ao/g, "au").replace(/(.)\1+/g, "$1");
+// Remembered, because every guess folds every answer again and long lists made that slow.
+const folded = new Map();
+const fold = (key) => {
+  let out = folded.get(key);
+  if (out === undefined) {
+    if (folded.size > 20000) folded.clear();
+    folded.set(key, (out = plain(key)));
+  }
+  return out;
+};
 
 // Edits between two strings: insert, delete, replace, or swap two neighbours.
 export function distance(a, b) {
@@ -93,6 +103,7 @@ function cover(typed, name) {
 
 const MOST = 0.7; // share of an answer's letters that counts as most of it
 const COMPASS = /^(north|south|east|west)$/; // never ignored: Tampines East is not Tampines
+const SHORT = { sg: "singapore", spore: "singapore", bt: "bukit", bkt: "bukit", pt: "point", rd: "road" };
 const PEOPLE = /singer|figure|pioneer|singaporean who/i; // questions answered with a person's name
 
 // What a guess means: scored (with name and points), suggest (with name), vague (say more) or unknown.
@@ -104,8 +115,10 @@ export function match(typed, question, answers) {
   const key = norm(typed), scored = ({ name, points }) => ({ status: "scored", name, points });
   if (!key) return { status: "unknown" };
   if (answers.has(key)) return scored(answers.get(key));
+  const long = answers.get(norm(typed.toLowerCase().replace(/\b(sg|spore|bt|bkt|pt|rd)\b/g, (w) => SHORT[w]))); // "keep sg clean"
+  if (long) return scored(long);
 
-  const filler = new Set(["singapore", "mrt", "lrt", "grc", "jc", "nlb", "of", ...words(question).filter((w) => w.length > 3 && !COMPASS.test(w))].map(single));
+  const filler = new Set(["singapore", "mrt", "lrt", "grc", "jc", "nlb", "fm", "of", ...words(question).filter((w) => w.length > 3 && !COMPASS.test(w))].map(single));
   const trim = (list) => list.slice(list[0] === "the" ? 1 : 0).filter((w) => !filler.has(single(w)));
   const all = words(typed), said = trim(all), short = said.join("");
   if (!short) return { status: "vague" };

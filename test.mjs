@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { handle, today, odds, readJson, same, visitor } from "./worker/api.mjs";
 import { makeDb } from "./worker/db.mjs";
@@ -286,6 +289,23 @@ test("a live paper is locked, and strangers are ignored", async () => {
   await d.type("1 Laksa 99");
   assert.strictEqual((await d.db.list(id)).get("laksa").points, 10);
   assert.match(d.sent.at(-1).text, /locked/);
+});
+
+test("a rehearsal shows misses, clashes and thoughtless hits", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ulu-")), put = (name, text) => (writeFileSync(join(dir, name), text), join(dir, name));
+  for (const file of ["worker/match.mjs", "tools/rehearse.mjs"]) copyFileSync(new URL(file, import.meta.url), join(dir, file.split("/")[1]));
+  const paper = put("p.json", JSON.stringify({ to_check: [{ n: 1, question: "Name a dish", answers: [{ name: "Laksa", points: 10, spellings: ["laksalemak"] }] }] }));
+  const add = put("a.json", JSON.stringify([{ name: "Rojak", points: 30, spellings: ["rujak", "laksa", "james"] }]));
+  const out = execFileSync(process.execPath, [join(dir, "rehearse.mjs"), paper, "1", add, put("g.txt", "Laksa | laksa lemak, curry mee\nRojak | rujak\n? | rojak")], { encoding: "utf8" });
+  rmSync(dir, { recursive: true });
+  for (const line of [/CLASH "laksa"/, /MISS "curry mee"/, /WRONG "rojak"/, /THOUGHTLESS "james"/, /2 of 3 fair/]) assert.match(out, line);
+});
+
+test("short forms and FM are understood", () => {
+  const list = new Map([["keepsingaporeclean", { name: "Keep Singapore Clean", points: 30 }], ["yes933", { name: "YES 933", points: 10 }], ["sgclean", { name: "SG Clean", points: 60 }]]);
+  for (const [typed, name] of [["keep sg clean", "Keep Singapore Clean"], ["SG Clean", "SG Clean"], ["yes 93.3 FM", "YES 933"]])
+    assert.strictEqual(match(typed, "Name a thing", list).name, name);
+  assert.strictEqual(match("fm", "Name a thing", list).status, "vague");
 });
 
 test("the Claude check can add and flag, and nothing else", async () => {

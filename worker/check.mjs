@@ -16,16 +16,18 @@ export function review(answers, { add, doubt }) {
   let skipped = 0;
   for (const a of Array.isArray(add) ? add.slice(0, 150) : []) {
     const name = words(a?.name, 61), source = link(a?.source), hit = taken.get(norm(name));
-    if (!norm(name) || name.length > 60 || !source || (!hit && !POINTS.includes(a.points))) { skipped++; continue; }
+    // another way to type an answer already listed needs no source; a new answer does
+    if (!norm(name) || name.length > 60 || (!hit && (!source || !POINTS.includes(a.points)))) { skipped++; continue; }
     const entry = hit ?? { name, points: a.points };
-    const spellings = [name, ...(Array.isArray(a.spellings) ? a.spellings.slice(0, 8) : [])].map((s) => words(s, 61)).filter((s) => {
+    const spellings = [name, ...(Array.isArray(a.spellings) ? a.spellings.slice(0, 60) : [])].map((s) => words(s, 61)).filter((s) => {
       const key = norm(s);
       if (!key || key.length > 60 || s.length > 60 || taken.has(key)) return false;
       taken.set(key, entry);
       rows.push({ key, name: entry.name, points: entry.points });
       return true;
     });
-    if (spellings.length) added.push(hit ? `${hit.name}: also accepts ${spellings.join(", ")}` : `${name} ${a.points} (${source})`);
+    const more = spellings.length > 5 ? ` and ${spellings.length - 5} more` : ""; // the brief has to stay readable
+    if (spellings.length) added.push(hit ? `${hit.name}: also accepts ${spellings.slice(0, 5).join(", ")}${more}` : `${name} ${a.points} (${source})`);
   }
   for (const d of Array.isArray(doubt) ? doubt.slice(0, 40) : []) {
     const hit = answers.get(norm(words(d?.name, 60))), reason = words(d?.reason, 200);
@@ -62,7 +64,7 @@ export async function onCheck(request, { db, call, secret }, now = Date.now()) {
   }
 
   if (request.method === "POST") {
-    const body = await readJson(request, 100_000);
+    const body = await readJson(request, 300_000);
     const paper = await db.paper();
     if (body?.done === true) {
       // before 8pm the usual message is still to come and will show the notes

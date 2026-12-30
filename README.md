@@ -19,7 +19,7 @@ Play: https://ulugame.pages.dev
 
 ## The daily paper
 
-1. **8pm** (Singapore): the Worker picks 5 questions from 5 different categories, least recently played first, and sends the owner every question, answer and point value on Telegram. Before that, at 7pm, a scheduled Claude task can look the answers up, add missing ones and flag doubtful ones through a private link (`worker/check.mjs`). It cannot remove, rescore or approve anything, and the message shows what it did.
+1. **8pm** (Singapore): the Worker picks 5 questions from 5 different categories, least recently played first, and sends the owner every question, answer and point value on Telegram. Before that, at 5pm, a scheduled Claude task compares the answers with official directories, adds missing ones, rehearses what people might type against the real matcher until at least 95% of fair guesses score, and flags doubtful ones through a private link (`worker/check.mjs`). It cannot remove, rescore or approve anything, and the message shows what it did. It runs again at 9pm for any question swapped in after the message.
 2. The owner replies to change points, answers, spellings or wording, swaps a question, then presses **Approve**.
 3. **11pm**: the same message again, only if it is still not approved.
 4. **12am**: the approved paper goes live and is locked. Without approval, the previous paper stays up until it is approved.

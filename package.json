@@ -1,7 +1,7 @@
 {
   "name": "ulu",
   "private": true,
-  "scripts": { "dev": "node dev.mjs", "test": "node --test", "seed": "node db/seed.mjs", "deploy": "node --test && wrangler deploy && npm run pages",
+  "scripts": { "dev": "node dev.mjs", "test": "node --test", "seed": "node db/seed.mjs", "deploy": "node --test && cp worker/match.mjs tools/rehearse.mjs public/ && wrangler deploy && npm run pages",
     "pages": "cp -R public/. pages/dist/ && cd pages && wrangler pages deploy --branch main" },
   "dependencies": { "@neondatabase/serverless": "1.2.2" },
   "devDependencies": { "wrangler": "4.177.0" }
