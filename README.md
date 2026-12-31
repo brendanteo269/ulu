@@ -11,6 +11,8 @@ Play: https://ulugame.pages.dev
 ## How it fits together
 
 - `public/` — the page. It holds no answers.
+- `public/about.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `share.png` — for search engines, AI assistants and link previews. The 32-letter `.txt` file
+  proves the site is ours to IndexNow (Bing and others). It is meant to be public.
 - `worker/` — a Cloudflare Worker that serves the puzzle and scores each guess.
 - `pages/` — the ulugame.pages.dev address. It serves a copy of `public/` and forwards only `/api/` to the Worker,
   so page views do not use up the Worker's daily requests. `npm run deploy` updates both.

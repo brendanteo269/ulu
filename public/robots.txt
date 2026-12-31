@@ -1,0 +1,6 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+Disallow: /api/
+
+Sitemap: https://ulugame.pages.dev/sitemap.xml

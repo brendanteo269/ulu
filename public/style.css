@@ -59,6 +59,8 @@ button.quiet { background: #fff; color: var(--pen); box-shadow: inset 0 0 0 2px 
 #begin:hover { background: #000; }
 #coverStatus { max-width: 22rem; font-weight: 700; color: #fff6e0; }
 #coverStatus:not(:empty) { margin-top: 1rem; }
+#what { margin-top: .75rem; font-size: .9rem; color: #fff; }
+#what a { display: inline-block; padding: .6rem 0; color: inherit; font-weight: 700; }
 #cover :focus-visible { outline-color: #fff; }
 
 /* short phones: Begin stays on the first screen */
@@ -247,12 +249,25 @@ td:last-child { width: 5.5rem; font: 400 2rem/1 Teacher, cursive; color: var(--r
 #remark { margin-top: 1rem; padding-bottom: 1px; background: repeating-linear-gradient(#0000 0 calc(var(--line) - 1px), #b9ab92 0 var(--line)); }
 #verdict { margin-top: 1.75rem; font-weight: 700; color: var(--black); }
 
+/* the information leaflet (about.html) */
+#leaflet { padding: 2rem 1.25rem 3rem; background: var(--sheet); line-height: 1.55; }
+#leaflet > * { max-width: 38rem; margin-inline: auto; }
+#leaflet p, #leaflet li { margin-top: .75rem; }
+#leaflet ol { padding-left: 1.25rem; }
+#leaflet h1 { margin-top: .5rem; font: 900 clamp(2.4rem, 11vw, 4rem)/1 Archivo, Arial, sans-serif; font-stretch: 125%; letter-spacing: -.03em; }
+#leaflet h2 { margin-top: 2.25rem; font: 800 1.25rem/1.25 Archivo, Arial, sans-serif; font-stretch: 115%; }
+#leaflet a { color: var(--pen); }
+#school { font-weight: 700; }
+#leaflet .play { display: inline-block; margin-top: .75rem; padding: 1.1rem 1.5rem; border-radius: .3rem; background: var(--pen); color: #fff; font: 700 1.05rem/1 Archivo, Arial, sans-serif; font-stretch: 110%; text-decoration: none; }
+#leaflet .play:hover { background: #122a75; }
+
 /* wide screens: everything lies on the school desk */
 @media (min-width: 45rem) {
   body { background: var(--wood) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025 .09' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46 0 0 0 0 .22 0 0 0 0 .08 1.800 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='1200' height='600' filter='url(%23w)'/%3E%3C/svg%3E") fixed; }
-  #cover { margin: auto; width: 31rem; height: min(47rem, 100vh - 3rem); border-radius: .2rem .6rem .6rem .2rem; box-shadow: 1px 1px 0 1px #e9dfc8, 3px 3px 0 1px #b8a98a, 4px 4px 0 1px #f1ead9, 0 1.5rem 2.5rem #0006; }
+  #cover { margin: auto; width: 31rem; height: min(50rem, 100vh - 3rem); border-radius: .2rem .6rem .6rem .2rem; box-shadow: 1px 1px 0 1px #e9dfc8, 3px 3px 0 1px #b8a98a, 4px 4px 0 1px #f1ead9, 0 1.5rem 2.5rem #0006; }
   #paper, .turning { width: min(56rem, 100% - 4rem); margin: 2rem auto; box-shadow: 0 .1rem .2rem #0003, 0 1rem 2rem #0004; }
   #paper { min-height: calc(100vh - 4rem); }
+  #leaflet { width: min(56rem, 100% - 4rem); margin: 2rem auto; padding-block: 3.5rem; box-shadow: 0 .1rem .2rem #0003, 0 1rem 2rem #0004; }
   #report { width: min(76rem, 100% - 4rem); margin: 2rem auto; min-height: 0; border: .7rem solid var(--cloth); border-radius: .5rem; box-shadow: 0 1.2rem 2.5rem #0006; }
 }
 /* room beside the paper: a 2B pencil */

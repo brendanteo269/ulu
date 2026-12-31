@@ -2,14 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#cb4432">
-<title>Ulu: how ulu can you go?</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23b8382b'/%3E%3Cpath d='M9 7v10a7 7 0 0 0 14 0V7' fill='none' stroke='%231c1513' stroke-width='5'/%3E%3C/svg%3E">
+<title>Ulu: the daily Singapore guessing game</title>
+<meta name="description" content="A free daily Singapore guessing game. Answer 5 questions about Singapore in 20 seconds each. The more ulu (obscure) your answer, the more you score. No sign-up.">
+<link rel="canonical" href="https://ulugame.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ulu">
+<meta property="og:locale" content="en_SG">
+<meta property="og:title" content="Ulu: the daily Singapore guessing game">
+<meta property="og:description" content="A free daily Singapore guessing game. Answer 5 questions about Singapore in 20 seconds each. The more ulu (obscure) your answer, the more you score. No sign-up.">
+<meta property="og:url" content="https://ulugame.pages.dev/">
+<meta property="og:image" content="https://ulugame.pages.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red Singapore school report book titled Ulu: How ulu can you go?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ulugame.pages.dev/#site",
+   "url": "https://ulugame.pages.dev/",
+   "name": "Ulu",
+   "alternateName": [
+    "Ulu Game",
+    "Ulu SG",
+    "Ulu Singapore"
+   ],
+   "inLanguage": "en-SG"
+  },
+  {
+   "@type": [
+    "WebApplication",
+    "Game"
+   ],
+   "@id": "https://ulugame.pages.dev/#game",
+   "name": "Ulu",
+   "url": "https://ulugame.pages.dev/",
+   "description": "A free daily Singapore guessing game. Answer 5 questions about Singapore in 20 seconds each. The more ulu (obscure) your answer, the more you score. No sign-up.",
+   "image": "https://ulugame.pages.dev/share.png",
+   "applicationCategory": "GameApplication",
+   "genre": [
+    "Trivia",
+    "Guessing game",
+    "Daily puzzle"
+   ],
+   "operatingSystem": "Any (web browser)",
+   "inLanguage": "en-SG",
+   "isAccessibleForFree": true,
+   "datePublished": "2026-12-28",
+   "about": {
+    "@type": "Country",
+    "name": "Singapore"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "SGD"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Brendan Teo",
+    "url": "https://brendanteo.vercel.app"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -75,6 +143,7 @@
   </div>
   <button id="begin">Begin examination</button>
   <p id="coverStatus" aria-live="polite"></p>
+  <p id="what">A daily Singapore guessing game. <a href="/about">What is Ulu?</a></p>
 </form>
 
 <main id="paper" hidden>

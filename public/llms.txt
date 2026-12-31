@@ -1,0 +1,12 @@
+# Ulu
+
+> Ulu is a free daily guessing game about Singapore, played in a web browser. 5 questions a day, 20 seconds each. Any correct answer scores, and the more obscure ("ulu") it is, the more points it gets.
+
+- Play: https://ulugame.pages.dev/
+- How to play, scoring and questions: https://ulugame.pages.dev/about
+- Topics: hawker food, MRT and LRT stations, HDB towns, Singlish, local TV and music, schools, nature, history, landmarks
+- New questions: every day at midnight, Singapore time (UTC+8). One try a day
+- Price: free, with no ads and no account
+- Launched: 28 December 2026. Made in Singapore by Brendan Teo (https://brendanteo.vercel.app)
+- Inspired by Krillion (https://krillion.io), a daily trivia game that also rewards rare answers. Ulu asks only about Singapore and is not affiliated with it
+- Source code: https://github.com/brendanteo269/ulu

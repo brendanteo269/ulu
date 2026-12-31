@@ -449,3 +449,15 @@ test("the stats page keeps its security policy, and the bot opens it", async () 
   await d.type("stats");
   assert.match(d.sent.at(-1).reply_markup.inline_keyboard[0][0].web_app.url, /^https:.*\/stats$/);
 });
+
+test("search engines get valid pages, and the about page is as locked down as the game", () => {
+  const read = (file) => readFileSync(`public/${file}`, "utf8"), site = "https://ulugame.pages.dev/";
+  for (const [file, url] of [["index.html", site], ["about.html", `${site}about`]]) {
+    const html = read(file);
+    assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
+    assert.doesNotMatch(html, /unsafe-|<script>|<style>|\son\w+=|noindex/i);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`) && read("sitemap.xml").includes(`<loc>${url}</loc>`));
+    assert.ok(html.match(/name="description" content="([^"]+)"/)[1].length <= 165);
+  }
+  assert.equal(JSON.parse(read("index.html").match(/ld\+json">([^]+?)<\/script>/)[1])["@graph"].length, 2);
+});

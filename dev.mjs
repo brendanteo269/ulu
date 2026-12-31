@@ -27,7 +27,7 @@ const sample = (day) => ({ day, today: today(),
   wrong: ["chickenrice", "x".repeat(60), "<b>bold</b>"].map((key, n) => ({ n: n + 1, key, times: 9 - n * 3 })),
   hours: Array.from({ length: 17 }, (_, n) => ({ hour: n + 7, guesses: 3 + ((n * 7) % 40) })) });
 const FILES = { "/stats": ["stats.html", "text/html"], "/stats.js": ["stats.js", "text/javascript"], "/stats.css": ["stats.css", "text/css"],
-  "/": ["index.html", "text/html"], "/app.js": ["app.js", "text/javascript"], "/style.css": ["style.css", "text/css"],
+  "/": ["index.html", "text/html"], "/about": ["about.html", "text/html"], "/icon.png": ["icon.png", "image/png"], "/app.js": ["app.js", "text/javascript"], "/style.css": ["style.css", "text/css"],
   "/fonts/archivo.woff2": ["fonts/archivo.woff2", "font/woff2"], "/fonts/edu-sa-beginner.woff2": ["fonts/edu-sa-beginner.woff2", "font/woff2"], "/fonts/oooh-baby.woff2": ["fonts/oooh-baby.woff2", "font/woff2"] };
 
 createServer(async (req, res) => {
